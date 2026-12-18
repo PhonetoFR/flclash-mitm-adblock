@@ -1,7 +1,7 @@
 {
-  "core": "E:\\Program Files\\FlClash\\FlClashCore.exe",
+  "core": "<本机 FlClashCore.exe>",
   "module": "modules\\FlClash-MITM-AdBlock.sgmodule",
-  "home": "C:\\Users\\ROCKRO~1\\AppData\\Local\\Temp\\flclash-core-check-ymy46iux",
+  "home": "<临时目录>",
   "hello": {
     "protocol": 1,
     "server": {

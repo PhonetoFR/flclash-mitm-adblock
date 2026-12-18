@@ -6,7 +6,7 @@
 
 | 项 | 值 | 证据 |
 | --- | --- | --- |
-| 本机安装版本 | FlClash **v0.9.6+2026121510**（`E:\Program Files\FlClash\FlClash.exe` 文件版本） | 本机实测 |
+| 本机安装版本 | FlClash **v0.9.6+2026121510**（本机安装路径 文件版本） | 本机实测 |
 | 官方仓库 tag | `v0.9.6` = commit `dc3f620159197a3bfeb99f6d70185266d314de42`（2026-12-15 发布） | `git ls-remote --tags` |
 | 该版本固定的内核 | concord submodule commit `1a5fa60285bc2a864a5cd539c55a81f13b31eba0`（2026-12-15） | `git ls-tree v0.9.6 concord` |
 | Release Notes | v0.9.6：`mitm` — “Import Surge, Loon and Quantumult X modules to rewrite and script HTTPS traffic”；`core` — 改用 Concord 内核 | GitHub Releases v0.9.6 |

@@ -1,7 +1,7 @@
 # 验证报告
 
 被测对象：`modules/FlClash-MITM-AdBlock.sgmodule`（96,128 字节，2,507 行，2,464 条规则）
-验证环境：Windows，本机已安装的 FlClash **v0.9.6+2026121510**，内核二进制 `E:\Program Files\FlClash\FlClashCore.exe`（concord 0.1.0）。
+验证环境：Windows，本机已安装的 FlClash **v0.9.6+2026121510**，内核二进制 本机 FlClashCore.exe（concord 0.1.0）。
 验证方式：**独立进程 + 临时 home 目录 + 独立 TCP 端口**，不触碰正在运行的 FlClash，不声明任何对外监听（功能测试用一个本地随机端口的 mixed 代理，被测域名通过配置 `hosts` 指到 127.0.0.1，不访问任何外部广告服务器）。
 
 ## 1. 已完成的静态检查（`tools/validate_module.py` → `reports/static_check.json`）
