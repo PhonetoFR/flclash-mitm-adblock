@@ -3,6 +3,7 @@
 给 FlClash（v0.9.6+，Concord 内核）用的广告拦截模块：
 
 - **主模块** `modules/FlClash-MITM-AdBlock.sgmodule`：2,464 条广告/追踪域名 `REJECT`，连接级拦截，**不解密任何主机**，不需要证书。
+- **只屏蔽 B 站 + 微信** `modules/FlClash-MITM-BiliWeChat.sgmodule`：合并模块，一次导入即可（B 站信息流/开屏/频道横幅 + 微信广告主域与公众号文章广告），已剔除上游与广告无关的规则。
 - **微信/腾讯广告联盟域名** `modules/FlClash-WeChat-AdHosts.sgmodule`：纯域名拦截，不需要证书。
 - **应用内广告** `modules/apps/*.sgmodule`：40 个 App（B 站、微博、小红书、知乎、优酷、爱奇艺、淘宝、京东、美团…），
   通过 MITM 解密 + 响应体改写（jq）去掉信息流、开屏、频道横幅等广告。**需要安装并信任 FlClash 的 CA 证书。**
