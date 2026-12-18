@@ -276,9 +276,16 @@ class Converter:
             if raw != b"\x00\x00\x00\x00\x00":
                 self.stats["skip:grpc-mock-non-empty"] += 1
                 return
+            # 放宽主机（上游脚本同时覆盖 grpc.biliapi.net 与 app.bilibili.com）并允许带端口；
+            # 补上 gRPC 客户端要求的 Content-Type，避免客户端丢弃本地应答。
+            wide = re.sub(
+                r"^\^https://grpc\\\.biliapi\\\.net/",
+                r"^https://(grpc\\.biliapi\\.net|app\\.bilibili\\.com)(:\\d+)?/",
+                pattern,
+            )
             self.map_local.append(
-                f'{field(pattern)} data-type=base64 data="{data}" '
-                f'status-code={status} header="grpc-status:0"'
+                f'{field(wide)} data-type=base64 data="{data}" '
+                f'status-code={status} header="Content-Type:application/grpc|grpc-status:0"'
             )
             self.stats["map-local-grpc"] += 1
             return
