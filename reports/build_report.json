@@ -1,0 +1,25 @@
+{
+  "adguard_dns_domains": 206417,
+  "pgl_domains": 3578,
+  "adaway_domains": 6538,
+  "consensus_raw": 2464,
+  "skipped": {
+    "adguard_dns": {
+      "path-or-regex": 165,
+      "wildcard-or-unsupported": 377,
+      "not-domain-rule": 131,
+      "has-modifier": 7,
+      "exception": 216
+    },
+    "pgl": {},
+    "adaway": {
+      "local": 2
+    }
+  },
+  "dropped": {},
+  "final_rules": 2464,
+  "module_path": "modules\\FlClash-MITM-AdBlock.sgmodule",
+  "module_bytes": 96128,
+  "module_lines": 2507,
+  "generated": "2026-12-18T23:57:19"
+}

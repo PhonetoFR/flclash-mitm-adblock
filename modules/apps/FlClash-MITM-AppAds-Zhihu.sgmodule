@@ -1,0 +1,62 @@
+#!name=FlClash MITM 应用内广告 · 知乎
+#!desc=来自 fmz200/wool_scripts 的 知乎 去广告规则，已转换为 FlClash 可读语法。仅保留 URL 重写/响应体改写/本地映射/域名规则；脚本、远程 jq、gRPC 改写已跳过。
+#!author=converted by tools/build_app_modules.py
+#!category=应用内广告
+
+# ---------------------------------------------------------------------------
+# 规则来源：https://github.com/fmz200/wool_scripts（GPL-3.0）
+# 原文件：https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partZ/Zhihu.lpx
+# 原插件日期：2026-11-11 21:17:23；本次转换：2026-12-19
+# 前置条件：
+#   1. 配置 → MITM → 打开「HTTPS 解密」总开关（模块只在总开关开启时生效）
+#   2. 配置 → MITM → 选项 → 生成并安装/信任 CA 证书
+#   3. Android：非 root 只能装用户证书，App 不信任用户证书，
+#      把这些主机写进 hostname 会让对应 App 连接失败 —— 需要 root（系统证书）
+# 风险：证书固定（cert pinning）的 App 会连接失败；被解密主机的 Cookie/令牌/密码
+#       都会经过 FlClash；MITM 有性能与耗电代价；App 改版后规则可能失效。
+# 维护：某条规则误伤就注释掉它；整个 App 出问题就关掉这个模块的开关。
+# ---------------------------------------------------------------------------
+
+[MITM]
+hostname = %APPEND% api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com
+
+[URL Rewrite]
+(?i)^https://api\.zhihu\.com/commercial_api/(?:answer/\d+/bottom-v2|article/\d+/bottom-v2|banners_v3/app_topstory_banner|launch_v2|real_time_launch_v2) reject-dict
+(?i)^https://api\.zhihu\.com/content-distribution-core/bubble/common/settings reject-dict
+(?i)^https://api\.zhihu\.com/(?:moments/lastread|drama/hot-drama-list) reject-dict
+(?i)^https://api\.zhihu\.com/root/window reject-dict
+(?i)^https://api\.zhihu\.com/(?:bazaar/float_window|market/popovers_v2) reject-dict
+(?i)^https://api\.zhihu\.com/me/guides reject-dict
+(?i)^https://api\.zhihu\.com/unlimited/go/my_card reject
+(?i)^https://api\.zhihu\.com/search/(hot_search|preset_words) reject-dict
+(?i)^https://www\.zhihu\.com/api/v4/search/related_queries/(?:article|answer)/\d+ reject-dict
+(?i)^https://api\.zhihu\.com/comment_v5/(?:articles|answers)/\d+/list-headers reject-dict
+(?i)^https://api\.zhihu\.com/prague/related_suggestion_native/feed\? reject-dict
+(?i)^https://api\.zhihu\.com/v5\.1/topics/answer/\d+/relation reject-dict
+(?i)^https://api\.zhihu\.com/ab/api/v1/products/zhihu/platforms/ios/config reject
+(?i)^https://api\.zhihu\.com/ad-style-service/request reject-dict
+(?i)^https://appcloud2\.zhihu\.com/v3/resource\?group_name=mp reject-dict
+(?i)^https://api\.zhihu\.com/distribute/rhea/qa_ad_card/h5/recommendation\? reject-dict
+(?i)^https://www\.zhihu\.com/api/v4/hot_recommendation reject
+(?i)^https://www\.zhihu\.com/api/v4/mcn/v2/linkcards\? reject
+(?i)^https://www\.zhihu\.com/api/v4/(?:answers|questions)/\d+/related-readings reject
+(?i)^https://www\.zhihu\.com/commercial_api/banners_v3/mobile_banner reject
+(?i)^https://zhuanlan\.zhihu\.com/api/articles/\d+/recommendation reject
+(?i)^https://zhstatic\.zhihu\.com/brand-ad reject
+
+[Body Rewrite]
+http-response (?i)^https://api\.zhihu\.com/search/recommend_query/v2\? "\"recommend_queries\":\{.+\}" \
+
+[Rule]
+USER-AGENT,AVOS*, REJECT
+DOMAIN, appcloud.zhihu.com, REJECT
+DOMAIN, appcloud2.in.zhihu.com, REJECT
+DOMAIN, mqtt.zhihu.com, REJECT
+DOMAIN, sugar.zhihu.com, REJECT
+DOMAIN, crash2.zhihu.com, REJECT
+DOMAIN, zxid-m.mobileservice.cn, REJECT
+IP-CIDR, 118.89.204.198/32, REJECT, no-resolve
+IP-CIDR, 103.41.167.237/32, REJECT, no-resolve
+IP-CIDR6, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, REJECT, no-resolve
+
+# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com

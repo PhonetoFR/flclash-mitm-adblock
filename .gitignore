@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# 原始过滤器体积大（约 13 MB），不入库；用 tools/fetch_sources.ps1 重新下载
+sources/*.txt
+# 第三方文档页面（Surge 手册 HTML）不入库，见 sources/SOURCES.md 的链接
+sources/docs/

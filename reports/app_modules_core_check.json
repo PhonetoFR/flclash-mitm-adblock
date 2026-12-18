@@ -1,0 +1,644 @@
+[
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-AutoNavi.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 高德地图",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 14,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 4
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-BaiduMaps.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 百度地图",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 4,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 6
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-BaiduTieba.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 百度贴吧",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 1,
+    "views": {},
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-bilibili.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 哔哩哔哩",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 8,
+    "views": {
+      "body-rewrite": 9,
+      "hostname": 1,
+      "map-local": 3,
+      "url-rewrite": 2
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-ByteDance.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 字节跳动",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 20,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 7
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Ctrip.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 携程",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 4
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Damai.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 大麦",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 2
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-DingTalk.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 钉钉",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Douban.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 豆瓣",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 2,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 5
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Eleme.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 饿了么",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 5,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 10
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-FanQieNovel.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 番茄小说",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 22,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 13
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Hema.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 盒马",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 6
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Hupu.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 虎扑",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 5,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 8
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-iQIYI.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 爱奇艺",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 45,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 4
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-JD.com.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 京东",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 16,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Kuaishou.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 快手",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 4,
+    "views": {
+      "body-rewrite": 5,
+      "hostname": 1,
+      "url-rewrite": 2
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-KuGouMusic.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 酷狗音乐",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 56,
+    "views": {},
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-KuwoMusic.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 酷我音乐",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 17,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-LuckinCoffee.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 瑞幸咖啡",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "body-rewrite": 3,
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-MangoTV.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 芒果TV",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 29,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 6
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-MaoYan.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 猫眼",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 2
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Meituan.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 美团",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 10,
+    "views": {},
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-MiguVideo.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 咪咕视频",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 8,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 7
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-NetEaseCloudMusic.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 网易云音乐",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 5,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 5
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-NetEaseNews.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 网易新闻",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Pinduoduo.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 拼多多",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "body-rewrite": 1,
+      "hostname": 1,
+      "url-rewrite": 2
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-QiDianReading.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 起点读书",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 12
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-QQBrowser.sgmodule",
+    "name": "FlClash MITM 应用内广告 · QQ浏览器",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-QQMusic.sgmodule",
+    "name": "FlClash MITM 应用内广告 · QQ音乐",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 32,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 7
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Qunar.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 去哪儿",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 3
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-SMZDM.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 什么值得买",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 11,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Taobao.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 淘宝",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 32,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 9
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-TencentNews.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 腾讯新闻",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 2
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-WeChatOfficialAccount.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 微信公众号",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 0,
+    "views": {
+      "body-rewrite": 1,
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-WeiBo.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 微博",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 32,
+    "views": {
+      "body-rewrite": 2,
+      "hostname": 1,
+      "url-rewrite": 16
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-XianYu.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 闲鱼",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 1,
+    "views": {
+      "body-rewrite": 8,
+      "hostname": 1,
+      "url-rewrite": 7
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Xiaohongshu.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 小红书",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 4,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 7
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Ximalaya.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 喜马拉雅",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 9,
+    "views": {
+      "body-rewrite": 4,
+      "hostname": 1,
+      "map-local": 1,
+      "url-rewrite": 14
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Youku.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 优酷",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 28,
+    "views": {
+      "hostname": 1,
+      "url-rewrite": 1
+    },
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\apps\\FlClash-MITM-AppAds-Zhihu.sgmodule",
+    "name": "FlClash MITM 应用内广告 · 知乎",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 10,
+    "views": {
+      "body-rewrite": 1,
+      "hostname": 1,
+      "url-rewrite": 22
+    },
+    "issues": {},
+    "ignored": []
+  }
+]

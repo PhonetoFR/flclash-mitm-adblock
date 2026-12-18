@@ -1,0 +1,68 @@
+#!name=FlClash MITM 应用内广告 · 淘宝
+#!desc=来自 fmz200/wool_scripts 的 淘宝 去广告规则，已转换为 FlClash 可读语法。仅保留 URL 重写/响应体改写/本地映射/域名规则；脚本、远程 jq、gRPC 改写已跳过。
+#!author=converted by tools/build_app_modules.py
+#!category=应用内广告
+
+# ---------------------------------------------------------------------------
+# 规则来源：https://github.com/fmz200/wool_scripts（GPL-3.0）
+# 原文件：https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partT/Taobao.lpx
+# 原插件日期：2026-11-11 21:17:23；本次转换：2026-12-19
+# 前置条件：
+#   1. 配置 → MITM → 打开「HTTPS 解密」总开关（模块只在总开关开启时生效）
+#   2. 配置 → MITM → 选项 → 生成并安装/信任 CA 证书
+#   3. Android：非 root 只能装用户证书，App 不信任用户证书，
+#      把这些主机写进 hostname 会让对应 App 连接失败 —— 需要 root（系统证书）
+# 风险：证书固定（cert pinning）的 App 会连接失败；被解密主机的 Cookie/令牌/密码
+#       都会经过 FlClash；MITM 有性能与耗电代价；App 改版后规则可能失效。
+# 维护：某条规则误伤就注释掉它；整个 App 出问题就关掉这个模块的开关。
+# ---------------------------------------------------------------------------
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
+
+[URL Rewrite]
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.alimama\.etao\.config\.query/.+?etao_advertise reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.alimusic\.common\.mobileservice\.startinit reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.etao\.noah\.query/.+tao_splash reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.film\.mtopadvertiseapi\.queryadvertise reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.o2o\.ad\.gateway\.get reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.taobao\.idle\.home\.welcome reject-dict
+(?i)^https?://acs\.m\.taobao\.com/gw/mtop\.trip\.activity\.querytmsresources reject-dict
+(?i)^https?://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) reject-dict
+
+[Rule]
+DOMAIN-SUFFIX,apoll.m.taobao.com, REJECT
+DOMAIN-SUFFIX,h-adashx.ut.taobao.com, REJECT
+DOMAIN-SUFFIX,w.m.taobao.com, REJECT
+DOMAIN, tunion-api.m.taobao.com, REJECT
+DOMAIN-SUFFIX,re.m.taobao.com, REJECT
+DOMAIN-SUFFIX,agoodm.m.taobao.com, REJECT
+DOMAIN-SUFFIX,ai.taobao.com, REJECT
+DOMAIN-SUFFIX,api.waptest.taobao.com, REJECT
+DOMAIN-SUFFIX,dsp.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,fav.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,m.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,mclick.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,re.taobao.com, REJECT
+DOMAIN-SUFFIX,redirect.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,simba.m.taobao.com, REJECT
+DOMAIN-SUFFIX,srd.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,temai.taobao.com, REJECT
+DOMAIN-SUFFIX,textlink.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,unitacs.m.taobao.com, REJECT
+DOMAIN-SUFFIX,acs4baichuan.m.taobao.com, REJECT
+DOMAIN-SUFFIX,adashbc.ut.taobao.com, REJECT
+DOMAIN-SUFFIX,adash-c.ut.taobao.com, REJECT
+DOMAIN-SUFFIX,adashxgc.ut.taobao.com, REJECT
+DOMAIN-SUFFIX,adashx4yt.m.taobao.com, REJECT
+DOMAIN-SUFFIX,tunion-api.m.taobao.com, REJECT
+DOMAIN-SUFFIX,tns.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,click.mz.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,click.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,click.tz.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,stat.simba.taobao.com, REJECT
+DOMAIN-SUFFIX,m-adash.m.taobao.com, REJECT
+DOMAIN-SUFFIX,adashbc.m.taobao.com, REJECT
+
+# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com

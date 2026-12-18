@@ -1,0 +1,28 @@
+[
+  {
+    "module": "modules\\FlClash-MITM-AdBlock.sgmodule",
+    "name": "FlClash MITM 广告拦截",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 2464,
+    "views": {},
+    "issues": {},
+    "ignored": []
+  },
+  {
+    "module": "modules\\FlClash-WeChat-AdHosts.sgmodule",
+    "name": "FlClash 微信与腾讯广告联盟域名拦截",
+    "format": "surge",
+    "off": null,
+    "asksConsent": false,
+    "declaredScripts": 0,
+    "resources": 0,
+    "rules": 12,
+    "views": {},
+    "issues": {},
+    "ignored": []
+  }
+]

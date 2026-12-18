@@ -1,0 +1,968 @@
+{
+  "modules": [
+    {
+      "app": "高德地图",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-AutoNavi.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partG/AutoNavi.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "m*.amap.com",
+        "optimus-ads.amap.com",
+        "amap-aos-info-nogw.amap.com"
+      ],
+      "url_rewrite": 4,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 14,
+      "stats": {
+        "rule": 14,
+        "url-rewrite": 4
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com"
+      ]
+    },
+    {
+      "app": "百度地图",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-BaiduMaps.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partB/BaiduMaps.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "dss0.bdstatic.com",
+        "tb1.bdstatic.com",
+        "tb2.bdstatic.com",
+        "ss0.bdstatic.com",
+        "gss0.bdstatic.com",
+        "newclient.map.baidu.com"
+      ],
+      "url_rewrite": 6,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 4,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 4,
+        "url-rewrite": 6,
+        "skip:script-section": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com"
+      ]
+    },
+    {
+      "app": "百度贴吧",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-BaiduTieba.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partB/BaiduTieba.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [],
+      "url_rewrite": 0,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 1,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 1,
+        "skip:script-section": 2
+      },
+      "notes": [
+        "已剔除上游声明但本模块无对应规则的主机名（缩小解密范围）：tiebac.baidu.com"
+      ]
+    },
+    {
+      "app": "哔哩哔哩",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-bilibili.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partB/bilibili.lpx",
+      "source_date": "2026-11-05 21:17:23",
+      "hosts": [
+        "grpc.biliapi.net",
+        "app.bilibili.com",
+        "api.bilibili.com",
+        "api.live.bilibili.com",
+        "www.bilibili.com",
+        "line3-h5-mobile-api.biligame.com"
+      ],
+      "url_rewrite": 2,
+      "body_rewrite": 9,
+      "map_local": 3,
+      "rules": 8,
+      "stats": {
+        "skip:argument-section": 5,
+        "skip:rule-named-policy": 2,
+        "rule": 8,
+        "url-rewrite": 2,
+        "map-local": 3,
+        "skip:header-edit": 3,
+        "body-rewrite-jq": 9,
+        "skip:script-or-jq-file": 2,
+        "skip:privilege-spoof": 1,
+        "skip:unsupported-action": 1,
+        "skip:script-section": 5
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：grpc.biliapi.net, www.bilibili.com"
+      ]
+    },
+    {
+      "app": "字节跳动",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-ByteDance.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partZ/ByteDance.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "*.pstatp.com",
+        "amemv.com",
+        "musical.com",
+        "snssdk.com",
+        "tiktokv.com",
+        "dsp.toutiao.com"
+      ],
+      "url_rewrite": 7,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 20,
+      "stats": {
+        "rule": 20,
+        "url-rewrite": 7
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：*.pstatp.com, amemv.com, musical.com, snssdk.com, tiktokv.com, dsp.toutiao.com"
+      ]
+    },
+    {
+      "app": "携程",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Ctrip.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partX/Ctrip.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "m.ctrip.com",
+        "ma-adx.ctrip.com",
+        "mbd.baidu.com"
+      ],
+      "url_rewrite": 4,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 4
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com"
+      ]
+    },
+    {
+      "app": "大麦",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Damai.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partD/Damai.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "acs.m.taobao.com",
+        "amdc.m.taobao.com"
+      ],
+      "url_rewrite": 2,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 2
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：acs.m.taobao.com, amdc.m.taobao.com"
+      ]
+    },
+    {
+      "app": "钉钉",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-DingTalk.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partD/DingTalk.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "gw.alicdn.com",
+        "img.alicdn.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：gw.alicdn.com, img.alicdn.com"
+      ]
+    },
+    {
+      "app": "豆瓣",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Douban.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partD/Douban.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "api.douban.com"
+      ],
+      "url_rewrite": 5,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 2,
+      "stats": {
+        "rule": 2,
+        "url-rewrite": 5
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：api.douban.com"
+      ]
+    },
+    {
+      "app": "饿了么",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Eleme.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partE/Eleme.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "elemecdn.com",
+        "fuss10.elemecdn.com",
+        "cube.elemecdn.com",
+        "www1.elecfans.com",
+        "nr-op.elemecdn.com"
+      ],
+      "url_rewrite": 10,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 5,
+      "stats": {
+        "rule": 5,
+        "url-rewrite": 10
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, www1.elecfans.com, nr-op.elemecdn.com"
+      ]
+    },
+    {
+      "app": "番茄小说",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-FanQieNovel.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partF/FanQieNovel.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "*.pangolin-sdk-toutiao.com",
+        "*.pangolin-sdk-toutiao.*",
+        "*.pstatp.com",
+        "*.pstatp.com.*",
+        "*.pglstatp-toutiao.com.*",
+        "*.pglstatp-toutiao.com",
+        "gurd.snssdk.com",
+        "gurd.snssdk.com.*",
+        "i-lq.snssdk.com",
+        "i-lq.snssdk.com.*",
+        "*default.ixigua.com"
+      ],
+      "url_rewrite": 13,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 22,
+      "stats": {
+        "rule": 22,
+        "url-rewrite": 13
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：*.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com"
+      ]
+    },
+    {
+      "app": "盒马",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Hema.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partH/Hema.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "acs.m.taobao.com",
+        "acs-m.freshippo.com"
+      ],
+      "url_rewrite": 6,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "skip:argument-section": 1,
+        "url-rewrite": 6,
+        "skip:script-section": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：acs.m.taobao.com, acs-m.freshippo.com"
+      ]
+    },
+    {
+      "app": "虎扑",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Hupu.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partH/Hupu.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "games.mobileapi.hupu.com",
+        "du.hupucdn.com",
+        "i*.hoopchina.com.cn",
+        "goblin.hupu.com"
+      ],
+      "url_rewrite": 8,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 5,
+      "stats": {
+        "rule": 5,
+        "url-rewrite": 8
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com"
+      ]
+    },
+    {
+      "app": "爱奇艺",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-iQIYI.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partA/iQIYI.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "-i.vip.iqiyi.com",
+        "*.iqiyi.com"
+      ],
+      "url_rewrite": 4,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 45,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 45,
+        "url-rewrite": 4,
+        "skip:script-section": 13
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：-i.vip.iqiyi.com, *.iqiyi.com"
+      ]
+    },
+    {
+      "app": "京东",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-JD.com.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partJ/JD.com.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "api.m.jd.com",
+        "dns.jd.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 16,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 16,
+        "url-rewrite": 1,
+        "skip:script-section": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：api.m.jd.com, dns.jd.com"
+      ]
+    },
+    {
+      "app": "快手",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Kuaishou.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partK/Kuaishou.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "az4-api.ksapisrv.com",
+        "az4-api-idc.ksapisrv.com",
+        "az2-api.ksapisrv.com",
+        "az2-api-idc.ksapisrv.com",
+        "apissl.gifshow.com",
+        "apissl.ksapisrv.com",
+        "az2-api-js.gifshow.com",
+        "az2-live.ksapisrv.com"
+      ],
+      "url_rewrite": 2,
+      "body_rewrite": 5,
+      "map_local": 0,
+      "rules": 4,
+      "stats": {
+        "rule": 4,
+        "body-rewrite-jq": 5,
+        "url-rewrite": 2
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com"
+      ]
+    },
+    {
+      "app": "酷狗音乐",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-KuGouMusic.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partK/KuGouMusic.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [],
+      "url_rewrite": 0,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 56,
+      "stats": {
+        "rule": 56
+      },
+      "notes": []
+    },
+    {
+      "app": "酷我音乐",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-KuwoMusic.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partK/KuwoMusic.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "audiobookpay.kuwo.cn",
+        "mgxhtj.kuwo.cn",
+        "nmobi.kuwo.cn",
+        "searchrecterm.kuwo.cn",
+        "musicpay.kuwo.cn",
+        "vip1.kuwo.cn"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 17,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 17,
+        "url-rewrite": 1,
+        "skip:script-section": 5
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn"
+      ]
+    },
+    {
+      "app": "瑞幸咖啡",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-LuckinCoffee.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partR/LuckinCoffee.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "capi.lkcoffee.com",
+        "ecapi.lkcoffee.com",
+        "m.lkcoffee.com",
+        "img0*.luckincoffeecdn.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 3,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "body-rewrite-replace": 3,
+        "skip:unsupported-action": 2,
+        "url-rewrite": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com"
+      ]
+    },
+    {
+      "app": "芒果TV",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-MangoTV.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partM/MangoTV.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "*.mgtv.com"
+      ],
+      "url_rewrite": 6,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 29,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 29,
+        "url-rewrite": 6,
+        "skip:script-section": 7
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：*.mgtv.com"
+      ]
+    },
+    {
+      "app": "猫眼",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-MaoYan.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partM/MaoYan.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "p0.pipi.cn"
+      ],
+      "url_rewrite": 2,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 2
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：p0.pipi.cn"
+      ]
+    },
+    {
+      "app": "美团",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Meituan.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partM/Meituan.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [],
+      "url_rewrite": 0,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 10,
+      "stats": {
+        "rule": 10
+      },
+      "notes": []
+    },
+    {
+      "app": "咪咕视频",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-MiguVideo.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partM/MiguVideo.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "ggc.miguvideo.com",
+        "public-deliver9.miguvideo.com",
+        "display*-sc.miguvideo.com",
+        "recommend-dy.miguvideo.com",
+        "app-sc.miguvideo.com",
+        "common-sc.miguvideo.com",
+        "ggx*.miguvideo.com",
+        "ggic*.miguvideo.com"
+      ],
+      "url_rewrite": 7,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 8,
+      "stats": {
+        "rule": 8,
+        "url-rewrite": 7,
+        "skip:script-section": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com"
+      ]
+    },
+    {
+      "app": "网易云音乐",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-NetEaseCloudMusic.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partW/NetEaseCloudMusic.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "interface.music.163.com",
+        "interface3.music.163.com",
+        "ipv4.music.163.com",
+        "interface9.music.163.com"
+      ],
+      "url_rewrite": 5,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 5,
+      "stats": {
+        "skip:argument-section": 12,
+        "rule": 5,
+        "url-rewrite": 5,
+        "skip:script-section": 6
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：interface.music.163.com, interface3.music.163.com, ipv4.music.163.com, interface9.music.163.com"
+      ]
+    },
+    {
+      "app": "网易新闻",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-NetEaseNews.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partW/NetEaseNews.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "c.m.163.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：c.m.163.com"
+      ]
+    },
+    {
+      "app": "拼多多",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Pinduoduo.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partP/Pinduoduo.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "api.pinduoduo.com",
+        "api.yangkeduo.com",
+        "mobile.yangkeduo.com"
+      ],
+      "url_rewrite": 2,
+      "body_rewrite": 1,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 2,
+        "body-rewrite-replace": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com"
+      ]
+    },
+    {
+      "app": "起点读书",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-QiDianReading.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partQ/QiDianReading.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "qidian.qpic.cn",
+        "mage.if.qidian.com",
+        "magev6.if.qidian.com"
+      ],
+      "url_rewrite": 12,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 12
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com"
+      ]
+    },
+    {
+      "app": "QQ浏览器",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-QQBrowser.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partQ/QQBrowser.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "us.l.qq.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：us.l.qq.com"
+      ]
+    },
+    {
+      "app": "QQ音乐",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-QQMusic.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partQ/QQMusic.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "us.l.qq.com",
+        "y.gtimg.cn",
+        "music.y.qq.com"
+      ],
+      "url_rewrite": 7,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 32,
+      "stats": {
+        "rule": 32,
+        "url-rewrite": 7
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：us.l.qq.com, y.gtimg.cn, music.y.qq.com"
+      ]
+    },
+    {
+      "app": "去哪儿",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Qunar.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partQ/Qunar.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "qde.qunar.com",
+        "homefront.qunar.com",
+        "client.qunar.com"
+      ],
+      "url_rewrite": 3,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "url-rewrite": 3
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：qde.qunar.com, homefront.qunar.com, client.qunar.com"
+      ]
+    },
+    {
+      "app": "什么值得买",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-SMZDM.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partS/SMZDM.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "homepage-api.smzdm.com",
+        "haojia-api.smzdm.com",
+        "app-api.smzdm.com",
+        "user-api.smzdm.com",
+        "article-api.smzdm.com",
+        "qianbao.smzdm.com",
+        "s-api.smzdm.com",
+        "haojia.m.smzdm.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 11,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 11,
+        "url-rewrite": 1,
+        "skip:script-section": 13
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com"
+      ]
+    },
+    {
+      "app": "淘宝",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Taobao.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partT/Taobao.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "acs.m.taobao.com",
+        "guide-acs.m.taobao.com",
+        "poplayer.template.alibaba.com"
+      ],
+      "url_rewrite": 9,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 32,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 32,
+        "url-rewrite": 9,
+        "skip:script-section": 2
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com"
+      ]
+    },
+    {
+      "app": "腾讯新闻",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-TencentNews.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partT/TencentNews.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "r.inews.qq.com",
+        "news.ssp.qq.com"
+      ],
+      "url_rewrite": 2,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "skip:argument-section": 1,
+        "url-rewrite": 2,
+        "skip:script-section": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：r.inews.qq.com, news.ssp.qq.com"
+      ]
+    },
+    {
+      "app": "微信公众号",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-WeChatOfficialAccount.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partW/WeChatOfficialAccount.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "mp.weixin.qq.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 1,
+      "map_local": 0,
+      "rules": 0,
+      "stats": {
+        "body-rewrite-replace": 1,
+        "url-rewrite": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：mp.weixin.qq.com"
+      ]
+    },
+    {
+      "app": "微博",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-WeiBo.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partW/WeiBo.lpx",
+      "source_date": "2025-12-16 21:33:23",
+      "hosts": [
+        "*.weibo.cn",
+        "*.weibo.com",
+        "weibo.com"
+      ],
+      "url_rewrite": 16,
+      "body_rewrite": 2,
+      "map_local": 0,
+      "rules": 32,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 32,
+        "url-rewrite": 16,
+        "body-rewrite-jq": 2,
+        "skip:script-section": 17
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：*.weibo.cn"
+      ]
+    },
+    {
+      "app": "闲鱼",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-XianYu.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partX/XianYu.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "acs.m.goofish.com",
+        "g-acs.m.goofish.com"
+      ],
+      "url_rewrite": 7,
+      "body_rewrite": 8,
+      "map_local": 0,
+      "rules": 1,
+      "stats": {
+        "skip:rule-named-policy": 1,
+        "rule": 1,
+        "url-rewrite": 7,
+        "body-rewrite-jq": 8,
+        "skip:script-section": 7
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：acs.m.goofish.com, g-acs.m.goofish.com"
+      ]
+    },
+    {
+      "app": "小红书",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Xiaohongshu.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partX/Xiaohongshu.lpx",
+      "source_date": "2026-10-01 22:20:00",
+      "hosts": [
+        "edith.xiaohongshu.com",
+        "www.xiaohongshu.com",
+        "ci.xiaohongshu.com",
+        "rec.xiaohongshu.com",
+        "so.xiaohongshu.com",
+        "edith.rnote.com",
+        "www.rnote.com",
+        "ci.rnote.com",
+        "so.rnote.com",
+        "rec.rnote.com"
+      ],
+      "url_rewrite": 7,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 4,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 4,
+        "skip:rule-named-policy": 1,
+        "url-rewrite": 7,
+        "skip:script-section": 12
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com"
+      ]
+    },
+    {
+      "app": "喜马拉雅",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Ximalaya.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partX/Ximalaya.lpx",
+      "source_date": "2026-12-17 15:05:00",
+      "hosts": [
+        "gslbali.ximalaya.com",
+        "search.ximalaya.com",
+        "searchwsa.ximalaya.com",
+        "mobile.ximalaya.com",
+        "mobilehera.ximalaya.com",
+        "mobwsa.ximalaya.com",
+        "m.ximalaya.com",
+        "mwsa.ximalaya.com"
+      ],
+      "url_rewrite": 14,
+      "body_rewrite": 4,
+      "map_local": 1,
+      "rules": 9,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 9,
+        "url-rewrite": 14,
+        "body-rewrite-jq": 4,
+        "skip:argument-placeholder": 3,
+        "map-local": 1
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com"
+      ]
+    },
+    {
+      "app": "优酷",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Youku.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partY/Youku.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "acs.youku.com",
+        "push.m.youku.com",
+        "un-acs.youku.com"
+      ],
+      "url_rewrite": 1,
+      "body_rewrite": 0,
+      "map_local": 0,
+      "rules": 28,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 28,
+        "url-rewrite": 1,
+        "skip:script-section": 6
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：acs.youku.com, push.m.youku.com, un-acs.youku.com"
+      ]
+    },
+    {
+      "app": "知乎",
+      "module": "modules\\apps\\FlClash-MITM-AppAds-Zhihu.sgmodule",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partZ/Zhihu.lpx",
+      "source_date": "2026-11-11 21:17:23",
+      "hosts": [
+        "api.zhihu.com",
+        "www.zhihu.com",
+        "appcloud2.zhihu.com",
+        "m-cloud.zhihu.com",
+        "zhuanlan.zhihu.com",
+        "link.zhihu.com"
+      ],
+      "url_rewrite": 22,
+      "body_rewrite": 1,
+      "map_local": 0,
+      "rules": 10,
+      "stats": {
+        "skip:argument-section": 1,
+        "rule": 10,
+        "url-rewrite": 22,
+        "body-rewrite-replace": 1,
+        "skip:argument-placeholder": 1,
+        "skip:script-section": 12
+      },
+      "notes": [
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com"
+      ]
+    }
+  ],
+  "skipped_modules": [
+    {
+      "app": "广告联盟",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partK/AdAlliance.lpx",
+      "reason": "上游插件没有任何可静态转换的规则（多为脚本或整段注释）",
+      "stats": {
+        "skip:argument-section": 1,
+        "skip:script-section": 1
+      }
+    },
+    {
+      "app": "腾讯广告联盟",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partT/TencentAds.lpx",
+      "reason": "上游插件没有任何可静态转换的规则（多为脚本或整段注释）",
+      "stats": {}
+    },
+    {
+      "app": "腾讯视频",
+      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partT/TencentVideo.lpx",
+      "reason": "上游插件没有任何可静态转换的规则（多为脚本或整段注释）",
+      "stats": {}
+    }
+  ],
+  "generated": "2026-12-19"
+}

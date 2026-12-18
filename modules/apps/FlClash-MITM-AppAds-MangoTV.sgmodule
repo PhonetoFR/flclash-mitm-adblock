@@ -1,0 +1,62 @@
+#!name=FlClash MITM 应用内广告 · 芒果TV
+#!desc=来自 fmz200/wool_scripts 的 芒果TV 去广告规则，已转换为 FlClash 可读语法。仅保留 URL 重写/响应体改写/本地映射/域名规则；脚本、远程 jq、gRPC 改写已跳过。
+#!author=converted by tools/build_app_modules.py
+#!category=应用内广告
+
+# ---------------------------------------------------------------------------
+# 规则来源：https://github.com/fmz200/wool_scripts（GPL-3.0）
+# 原文件：https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partM/MangoTV.lpx
+# 原插件日期：2026-11-11 21:17:23；本次转换：2026-12-19
+# 前置条件：
+#   1. 配置 → MITM → 打开「HTTPS 解密」总开关（模块只在总开关开启时生效）
+#   2. 配置 → MITM → 选项 → 生成并安装/信任 CA 证书
+#   3. Android：非 root 只能装用户证书，App 不信任用户证书，
+#      把这些主机写进 hostname 会让对应 App 连接失败 —— 需要 root（系统证书）
+# 风险：证书固定（cert pinning）的 App 会连接失败；被解密主机的 Cookie/令牌/密码
+#       都会经过 FlClash；MITM 有性能与耗电代价；App 改版后规则可能失效。
+# 维护：某条规则误伤就注释掉它；整个 App 出问题就关掉这个模块的开关。
+# ---------------------------------------------------------------------------
+
+[MITM]
+hostname = %APPEND% *.mgtv.com
+
+[URL Rewrite]
+(?i)^https?://[\d\.]+:\d{5}/\?cmd=indexes reject
+(?i)^https?://[\d\.]+/odin/c1/(channel/ads|skin/config)\? reject-dict
+(?i)^https?://damang\.api\.mgtv\.com/station/album/red/dot\? reject-dict
+(?i)^https?://hb-boom\.api\.mgtv\.com/release/pullReleaseInfo reject-dict
+(?i)^https?://mobile\.api\.mgtv\.com/v2/mobile/checkUpdate\? reject-dict
+(?i)^https?://mobileso\.bz\.mgtv\.com/spotlight/search/v1\? reject-dict
+
+[Rule]
+DOMAIN, dflow.bz.mgtv.com, REJECT
+DOMAIN, encounter.bz.mgtv.com, REJECT
+DOMAIN, floor.bz.mgtv.com, REJECT
+DOMAIN, img.da.mgtv.com, REJECT
+DOMAIN, layer.bz.mgtv.com, REJECT
+DOMAIN, mob.bz.mgtv.com, REJECT
+DOMAIN, mobile.da.mgtv.com, REJECT
+DOMAIN, rc-topic-api.bz.mgtv.com, REJECT
+DOMAIN, v2.da.mgtv.com, REJECT
+DOMAIN, video.da.mgtv.com, REJECT
+DOMAIN, vip.bz.mgtv.com, REJECT
+DOMAIN, ys.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,mobile2.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,cdn.cmop.mgtv.com, REJECT
+DOMAIN-SUFFIX,cmop.mgtv.com, REJECT
+DOMAIN-SUFFIX,imgaliyun.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,imgaliyun.res.mgtv.com, REJECT
+DOMAIN-SUFFIX,m2.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,mobaliyun.res.mgtv.com, REJECT
+DOMAIN-SUFFIX,pc.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,pc1.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,pcvideoaliyun.titan.mgtv.com, REJECT
+DOMAIN-SUFFIX,pcvideoyd.titan.mgtv.com, REJECT
+DOMAIN-SUFFIX,pcweb.v1.mgtv.com, REJECT
+DOMAIN-SUFFIX,py.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,web.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,x.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,y.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,da.mgtv.com, REJECT
+
+# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：*.mgtv.com

@@ -1,0 +1,8 @@
+# 模块文件必须保持 LF（UTF-8 无 BOM），FlClash 与内核都按 UTF-8 读取
+*.sgmodule text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=crlf

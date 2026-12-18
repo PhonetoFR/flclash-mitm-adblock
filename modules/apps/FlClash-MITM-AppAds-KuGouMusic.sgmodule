@@ -1,0 +1,79 @@
+#!name=FlClash MITM 应用内广告 · 酷狗音乐
+#!desc=来自 fmz200/wool_scripts 的 酷狗音乐 去广告规则，已转换为 FlClash 可读语法。仅保留 URL 重写/响应体改写/本地映射/域名规则；脚本、远程 jq、gRPC 改写已跳过。
+#!author=converted by tools/build_app_modules.py
+#!category=应用内广告
+
+# ---------------------------------------------------------------------------
+# 规则来源：https://github.com/fmz200/wool_scripts（GPL-3.0）
+# 原文件：https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partK/KuGouMusic.lpx
+# 原插件日期：2026-11-11 21:17:23；本次转换：2026-12-19
+# 前置条件：
+#   1. 配置 → MITM → 打开「HTTPS 解密」总开关（模块只在总开关开启时生效）
+#   2. 配置 → MITM → 选项 → 生成并安装/信任 CA 证书
+#   3. Android：非 root 只能装用户证书，App 不信任用户证书，
+#      把这些主机写进 hostname 会让对应 App 连接失败 —— 需要 root（系统证书）
+# 风险：证书固定（cert pinning）的 App 会连接失败；被解密主机的 Cookie/令牌/密码
+#       都会经过 FlClash；MITM 有性能与耗电代价；App 改版后规则可能失效。
+# 维护：某条规则误伤就注释掉它；整个 App 出问题就关掉这个模块的开关。
+# ---------------------------------------------------------------------------
+
+[MITM]
+# 原插件未声明主机名
+
+[Rule]
+DOMAIN, adserviceretry.kugou.com, REJECT
+DOMAIN, ads.service.kugou.com, REJECT
+DOMAIN, adsfile.bssdlbig.kugou.com, REJECT
+DOMAIN, g.koowo.com, REJECT
+DOMAIN, kgmobilestat.kugou.com, REJECT
+DOMAIN, kgmobilestatbak.kugou.com, REJECT
+DOMAIN, mobilelog.kugou.com, REJECT
+DOMAIN, adsfile.bssdlbig.kugou.com, REJECT
+DOMAIN, pgdt.gtimg.com, REJECT
+DOMAIN, adsmind.gdtimg.com, REJECT
+DOMAIN-KEYWORD,searchrecommend.kugou.com, REJECT
+DOMAIN-KEYWORD,nbcollectretry.kugou.com, REJECT
+DOMAIN-KEYWORD,rtmretry.kugou.com, REJECT
+DOMAIN-KEYWORD,rt-m.kugou.com, REJECT
+DOMAIN-KEYWORD,nbcollect.kugou.com, REJECT
+DOMAIN-KEYWORD,c1img.ali.kugou.com, REJECT
+DOMAIN-KEYWORD,kgstaticdlbssdlbig.tx.kugou.com, REJECT
+DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com, REJECT
+DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com, REJECT
+DOMAIN-KEYWORD,adservice.kugou.com, REJECT
+DOMAIN-KEYWORD,kgipadstat.kugou.com, REJECT
+DOMAIN-KEYWORD,kgipadstatbak.kugou.com, REJECT
+DOMAIN-KEYWORD,logwebs.kugou.com, REJECT
+DOMAIN-KEYWORD,tracker.kugou.com, REJECT
+DOMAIN-KEYWORD,trackercdnbj.kugou.com, REJECT
+DOMAIN-SUFFIX,oth.eve.mdt.qq.com, REJECT
+DOMAIN-SUFFIX,channel.fanxing.kugou.com, REJECT
+DOMAIN-SUFFIX,d.kugou.com, REJECT
+DOMAIN-SUFFIX,downmobile.kugou.com, REJECT
+DOMAIN-SUFFIX,gad.kugou.com, REJECT
+DOMAIN-SUFFIX,game.kugou.com, REJECT
+DOMAIN-SUFFIX,gamebox.kugou.com, REJECT
+DOMAIN-SUFFIX,gcapi.sy.kugou.com, REJECT
+DOMAIN-SUFFIX,gg.kugou.com, REJECT
+DOMAIN-SUFFIX,install.kugou.com, REJECT
+DOMAIN-SUFFIX,install2.kugou.com, REJECT
+DOMAIN-SUFFIX,minidcsc.kugou.com, REJECT
+DOMAIN-SUFFIX,mo.kugou.com, REJECT
+DOMAIN-SUFFIX,msg.mobile.kugou.com, REJECT
+DOMAIN-SUFFIX,mvads.kugou.com, REJECT
+DOMAIN-SUFFIX,p.kugou.com, REJECT
+DOMAIN-SUFFIX,push.mobile.kugou.com, REJECT
+DOMAIN-SUFFIX,rtmonitor.kugou.com, REJECT
+DOMAIN-SUFFIX,sdn.kugou.com, REJECT
+DOMAIN-SUFFIX,song.fanxing.kugou.com, REJECT
+DOMAIN-SUFFIX,update.mobile.kugou.com, REJECT
+DOMAIN-SUFFIX,youxi.kugou.com, REJECT
+DOMAIN-SUFFIX,adserviceretry.kugou.com, REJECT
+DOMAIN-SUFFIX,ads.service.kugou.com, REJECT
+DOMAIN-SUFFIX,adsfile.bssdlbig.kugou.com, REJECT
+DOMAIN-SUFFIX,log.stat.kugou.com, REJECT
+DOMAIN-SUFFIX,log.web.kugou.com, REJECT
+DOMAIN-SUFFIX,kgmobilestat.kugou.com, REJECT
+DOMAIN-SUFFIX,kgmobilestatbak.kugou.com, REJECT
+DOMAIN-SUFFIX,mobilelog.kugou.com, REJECT
+DOMAIN-SUFFIX, ad.kugou.com, REJECT

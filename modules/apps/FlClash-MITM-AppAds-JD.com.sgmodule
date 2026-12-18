@@ -1,0 +1,44 @@
+#!name=FlClash MITM 应用内广告 · 京东
+#!desc=来自 fmz200/wool_scripts 的 京东 去广告规则，已转换为 FlClash 可读语法。仅保留 URL 重写/响应体改写/本地映射/域名规则；脚本、远程 jq、gRPC 改写已跳过。
+#!author=converted by tools/build_app_modules.py
+#!category=应用内广告
+
+# ---------------------------------------------------------------------------
+# 规则来源：https://github.com/fmz200/wool_scripts（GPL-3.0）
+# 原文件：https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partJ/JD.com.lpx
+# 原插件日期：2026-11-11 21:17:23；本次转换：2026-12-19
+# 前置条件：
+#   1. 配置 → MITM → 打开「HTTPS 解密」总开关（模块只在总开关开启时生效）
+#   2. 配置 → MITM → 选项 → 生成并安装/信任 CA 证书
+#   3. Android：非 root 只能装用户证书，App 不信任用户证书，
+#      把这些主机写进 hostname 会让对应 App 连接失败 —— 需要 root（系统证书）
+# 风险：证书固定（cert pinning）的 App 会连接失败；被解密主机的 Cookie/令牌/密码
+#       都会经过 FlClash；MITM 有性能与耗电代价；App 改版后规则可能失效。
+# 维护：某条规则误伤就注释掉它；整个 App 出问题就关掉这个模块的开关。
+# ---------------------------------------------------------------------------
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, dns.jd.com
+
+[URL Rewrite]
+(?i)^https?://api\.m\.jd\.com/client\.action\?functionId=getWidgetV1052 reject
+
+[Rule]
+DOMAIN-SUFFIX,jzt.jd.com, REJECT
+DOMAIN-SUFFIX,img-x.jd.com, REJECT
+DOMAIN-SUFFIX,du.jd.com, REJECT
+DOMAIN-SUFFIX,c-nfa.jd.com, REJECT
+DOMAIN-SUFFIX,cm.jd.com, REJECT
+DOMAIN-SUFFIX,jddebug.com, REJECT
+DOMAIN-SUFFIX,policy.jd.com, REJECT
+DOMAIN-SUFFIX,kepler.jd.com, REJECT
+DOMAIN-SUFFIX,bdsp.x.jd.com, REJECT
+DOMAIN-SUFFIX,keplerapi.jd.com, REJECT
+DOMAIN-SUFFIX,mapi.m.jd.com, REJECT
+DOMAIN-SUFFIX, ad.3.cn, REJECT
+DOMAIN-SUFFIX, jd.c-ptsp.com.cn, REJECT
+DOMAIN, dns.jd.com, REJECT
+IP-CIDR, 101.124.19.122/32, REJECT, no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128, REJECT, no-resolve
+
+# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：api.m.jd.com, dns.jd.com

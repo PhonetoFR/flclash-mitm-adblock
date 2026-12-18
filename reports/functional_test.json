@@ -1,0 +1,60 @@
+{
+  "module": "modules\\FlClash-MITM-AdBlock.sgmodule",
+  "blocked_domain": "1rx.io",
+  "allowed_domain": "normal-test.example",
+  "local_http_port": 14470,
+  "proxy_port": 14471,
+  "apply_enabled": {
+    "warnings": []
+  },
+  "blocked_when_enabled": {
+    "exit": 0,
+    "http_code": "502",
+    "stderr": ""
+  },
+  "allowed_when_enabled": {
+    "exit": 0,
+    "http_code": "200",
+    "stderr": ""
+  },
+  "apply_whitelist": {
+    "warnings": []
+  },
+  "blocked_when_whitelisted": {
+    "exit": 0,
+    "http_code": "200",
+    "stderr": ""
+  },
+  "apply_disabled": {
+    "warnings": []
+  },
+  "blocked_when_disabled": {
+    "exit": 0,
+    "http_code": "200",
+    "stderr": ""
+  },
+  "apply_mitm": {
+    "warnings": []
+  },
+  "mitm_ca_subject": "FlClash CA B12B8060",
+  "mitm_plain_https": {
+    "exit": 0,
+    "http_code": "200",
+    "stderr": ""
+  },
+  "mitm_plain_https_body": {
+    "exit": 0,
+    "body_head": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=dev",
+    "stderr": ""
+  },
+  "mitm_rewritten_path": {
+    "exit": 0,
+    "http_code": "200",
+    "stderr": ""
+  },
+  "mitm_rewritten_path_body": {
+    "exit": 0,
+    "body_head": "{}",
+    "stderr": ""
+  }
+}

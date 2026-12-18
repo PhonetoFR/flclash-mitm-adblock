@@ -1,0 +1,27 @@
+{
+  "https_port": 2070,
+  "proxy_port": 2071,
+  "readModule": {
+    "body-rewrite": 1,
+    "hostname": 1,
+    "map-local": 1
+  },
+  "apply": {
+    "warnings": []
+  },
+  "feed_after_rewrite": {
+    "exit": 0,
+    "body": "{\"code\":0,\"data\":{\"items\":[{\"card_goto\":\"av\",\"card_type\":\"small_cover_v2\",\"ad_info\":null,\"title\":\"normal-1\"},{\"card_goto\":\"av\",\"card_type\":\"large_cover_v1\",\"ad_info\":null,\"title\":\"normal-2\"}]}}",
+    "stderr": ""
+  },
+  "splash_map_local": {
+    "exit": 0,
+    "body": "{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"show\":[],\"list\":[]}}",
+    "stderr": ""
+  },
+  "untouched": {
+    "exit": 0,
+    "body": "{\"origin\":\"server\"}",
+    "stderr": ""
+  }
+}

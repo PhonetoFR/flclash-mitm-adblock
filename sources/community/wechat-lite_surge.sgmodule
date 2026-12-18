@@ -1,0 +1,43 @@
+#!name=微信瘦身 · WeChat Lite
+#!desc=拦截微信内的广告与统计请求，减少解码与缓存带来的内存占用。基础版，无需 MITM 与证书。
+#!author=Minis
+#!icon=https://raw.githubusercontent.com/k6nfmm7dbr-commits/wechat-lite/main/icon.png
+#!category=去广告
+#!tag=去广告,微信,内存
+#!homepage=https://github.com/k6nfmm7dbr-commits/wechat-lite
+#!openUrl=https://apps.apple.com/cn/app/id414478124
+#!date=2026-10-06
+# ------------------------------------------------------------
+# Surge 格式模块。Egern / Surge / Loon / Stash / Shadowrocket
+# 均可直接导入（Egern 官方支持 Surge 模块）。
+#
+# 需要转换到其它客户端？把本文件的 raw 链接丢进 Script-Hub：
+#   https://script-hub.nfdns.top
+#
+# ⚠️ 本模块的 [Rule] 会合并进你的规则列表。请确认它排在更宽泛的
+#    qq.com 直连规则之前，否则不会生效。
+#    验证：Egern → 请求记录 → 刷朋友圈 → 看是否显示 REJECT。
+#
+# 需要「公众号广告接口拦截 + 大图降级」请用 wechat-lite-plus.sgmodule。
+# ------------------------------------------------------------
+
+[Rule]
+
+# ── 微信广告主域 ──
+DOMAIN-SUFFIX,wxs.qq.com,REJECT
+DOMAIN,wxsmsdy.video.qq.com,REJECT
+
+# ── 腾讯广告联盟 / 广点通（GDT）──
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,pgdt.ugdtimg.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,l.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,tangram.e.qq.com,REJECT
+
+# ── 统计 / 埋点（对内存帮助很小，介意可注释掉）──
+DOMAIN,otheve.beacon.qq.com,REJECT
+DOMAIN,oth.str.mdt.qq.com,REJECT
+DOMAIN-SUFFIX,pingjs.qq.com,REJECT
+DOMAIN-SUFFIX,tajs.qq.com,REJECT
+DOMAIN-SUFFIX,ta.qq.com,REJECT
