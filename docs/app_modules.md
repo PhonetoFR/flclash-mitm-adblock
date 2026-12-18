@@ -93,8 +93,12 @@ root 环境下 FlClash 会通过 Magisk / KernelSU / APatch 模块「FlClash MIT
 ## 4. 覆盖范围与已知做不到的部分
 
 - **B 站信息流广告**：已转换 `app.bilibili.com/x/v2/feed/index` 与 `/feed/index/story` 的 jq 规则（剔除带 `ad_info`、
-  `banner_item`、广告 `card_goto` 的卡片）。**视频详情页、评论区等走 gRPC（`grpc.biliapi.net`）的广告去不掉** ——
-  Concord 内核明确「gRPC 正文永不改写」，上游靠 protobuf 脚本实现的部分本模块全部跳过。
+  `banner_item`、广告 `card_goto` 的卡片）。**如果 App 仍在用这两个 HTTP 接口**就有效；
+  新版 App 的首页推荐走 gRPC（`Popular/Index`），广告嵌在 protobuf 响应里，**内核不改写 gRPC 正文，去不掉**。
+- **B 站 gRPC 纯广告接口**（暂停广告 `viewunite.v1.View/PlayPause`、播放结束页 `ViewEndPage`、详情页推广位 `view.v1.View/TFInfo`）：
+  已用 **Map Local 返回空 gRPC 帧 + `grpc-status:0`** 处理（`tools/functional_test_grpc.py` 实测：内核可以对 gRPC 请求做本地映射）。
+  **前提是 配置 → MITM → 选项 → 打开「HTTP/2」**；h2 关闭时内核不向客户端提供 HTTP/2，gRPC 不会被解密，规则不生效。
+  视频详情页、评论区等需要改写 protobuf 响应的广告仍然去不掉。
 - **微信朋友圈广告**：**MITM 做不到**。朋友圈广告数据走微信自研 MMTLS 通道，代理层读不到；
   多个维护源一致确认。唯一可用的代理层手段是 `FlClash-WeChat-AdHosts.sgmodule`（拦素材与上报域名，
   广告位可能留白），或使用微信「青少年模式」。

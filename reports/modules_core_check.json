@@ -24,7 +24,7 @@
     "views": {
       "body-rewrite": 5,
       "hostname": 1,
-      "map-local": 3,
+      "map-local": 4,
       "url-rewrite": 3
     },
     "issues": {},

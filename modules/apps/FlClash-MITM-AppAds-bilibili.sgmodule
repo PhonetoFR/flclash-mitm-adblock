@@ -39,6 +39,7 @@ http-response-jq ^https://app\.bilibili\.com/x/v2/feed/index/story\? 'if .data.i
 ^https://app\.bilibili\.com/x/v2/splash/list\? data-type=json data="{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}" status-code=200
 ^https://ap[ip]\.bilibili\.com/x/(resource/(top/activity|patch/tab(/v2)?)|v2/search/square|vip/ads/materials)\? data-type=json data="{"code":-404,"message":"-404","ttl":1,"data":null}" status-code=200
 ^https://api\.bilibili\.com/pgc/activity/deliver/material/receive\? data-type=json data="{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}" status-code=200
+^https://grpc\.biliapi\.net/bilibili\.app\.(view\.v1\.View/TFInfo|viewunite\.v1\.View/(PlayPause|ViewEndPage))$ data-type=base64 data="AAAAAAA=" status-code=200 header="grpc-status:0"
 
 [Rule]
 DOMAIN,dns.google,REJECT
@@ -50,4 +51,4 @@ DEST-PORT,4480,REJECT-NO-DROP
 DEST-PORT,4483,REJECT-NO-DROP
 DEST-PORT,9102,REJECT-NO-DROP
 
-# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：grpc.biliapi.net, www.bilibili.com
+# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：www.bilibili.com

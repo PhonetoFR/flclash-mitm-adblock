@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import fnmatch
 import json
 import re
@@ -256,6 +257,31 @@ class Converter:
             self.stats["skip:unknown-condition"] += 1
             return
         pattern = unescape_pattern(pattern)
+
+        # 上游对「纯广告 gRPC 接口」用空 gRPC 帧 + grpc-status:0 应答。
+        # 内核不改写 gRPC 正文，但实测可以对 gRPC 请求做本地映射（Map Local），前提是 MITM 打开 h2。
+        # 只转换「空帧」这种无副作用的应答；非空帧会改变 App 状态（如青少年模式、默认搜索词），跳过。
+        gm = re.match(
+            r'^response\.body\.mock\("text",\s*(`|")([^`"]+)\1,\s*(\d+),\s*true\)\s*\|\s*'
+            r'response\.header\.set\("grpc-status",\s*"0"\)$',
+            action,
+        )
+        if gm:
+            data, status = gm.group(2), gm.group(3)
+            try:
+                raw = base64.b64decode(data, validate=True)
+            except Exception:  # noqa: BLE001
+                self.stats["skip:grpc-mock-invalid"] += 1
+                return
+            if raw != b"\x00\x00\x00\x00\x00":
+                self.stats["skip:grpc-mock-non-empty"] += 1
+                return
+            self.map_local.append(
+                f'{field(pattern)} data-type=base64 data="{data}" '
+                f'status-code={status} header="grpc-status:0"'
+            )
+            self.stats["map-local-grpc"] += 1
+            return
 
         if "script(" in action or "jq_file(" in action:
             self.stats["skip:script-or-jq-file"] += 1

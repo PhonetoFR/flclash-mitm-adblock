@@ -83,7 +83,7 @@
       ],
       "url_rewrite": 2,
       "body_rewrite": 9,
-      "map_local": 3,
+      "map_local": 4,
       "rules": 8,
       "stats": {
         "skip:argument-section": 5,
@@ -91,7 +91,8 @@
         "rule": 8,
         "url-rewrite": 2,
         "map-local": 3,
-        "skip:header-edit": 3,
+        "skip:grpc-mock-non-empty": 2,
+        "map-local-grpc": 1,
         "body-rewrite-jq": 9,
         "skip:script-or-jq-file": 2,
         "skip:privilege-spoof": 1,
@@ -99,7 +100,7 @@
         "skip:script-section": 5
       },
       "notes": [
-        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：grpc.biliapi.net, www.bilibili.com"
+        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：www.bilibili.com"
       ]
     },
     {

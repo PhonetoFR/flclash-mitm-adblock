@@ -20,7 +20,8 @@ WECHAT_HOSTS = "modules/FlClash-WeChat-AdHosts.sgmodule"
 # 只保留这些关键词命中的 B 站规则（广告/推广相关）
 BILI_KEEP = re.compile(
     r"(get_shopping_info|large_card_material|pgc/page/channel|x/v2/splash/|x/v2/feed/index"
-    r"|x/resource/top/activity|v2/search/square|vip/ads/materials|pgc/activity/deliver)"
+    r"|x/resource/top/activity|v2/search/square|vip/ads/materials|pgc/activity/deliver"
+    r"|TFInfo|PlayPause|ViewEndPage)"
 )
 
 HEADER = """#!name=FlClash MITM 广告拦截 · 哔哩哔哩 + 微信
@@ -38,8 +39,15 @@ HEADER = """#!name=FlClash MITM 广告拦截 · 哔哩哔哩 + 微信
 # 与上游的差异（为了「只屏蔽广告、不误伤」）：
 #   * 剔除了与广告无关的规则：dns.google、api/app.biliapi.* 域名拒绝、直播 P2P 端口(4480/4483/9102)、
 #     tracker/stun 改写、装扮(common_equip)、付费入口(payment)、resolve 改写
-#   * 主机名只保留规则实际用到的：app.bilibili.com / api.bilibili.com / api.live.bilibili.com /
-#     line3-h5-mobile-api.biligame.com / mp.weixin.qq.com
+#   * 主机名只保留规则实际用到的：grpc.biliapi.net / app.bilibili.com / api.bilibili.com /
+#     api.live.bilibili.com / line3-h5-mobile-api.biligame.com / mp.weixin.qq.com
+#
+# gRPC 相关（暂停广告、播放结束页广告、详情页推广位）：
+#   内核不改写 gRPC 正文，但实测可以对 gRPC 请求做本地映射（Map Local 返回空 gRPC 帧 + grpc-status:0）。
+#   前提：配置 → MITM → 选项 → 打开「HTTP/2」。h2 关闭时内核不向客户端提供 HTTP/2，gRPC 不会被解密，
+#   这些规则不会生效（本仓库 tools/functional_test_grpc.py 有实测记录）。
+#   解密 grpc.biliapi.net 会让 B 站全部 gRPC 流量被解密（耗电、证书固定风险）；若 B 站异常，
+#   把 hostname 里的 grpc.biliapi.net 删掉即可（同时失去这三条规则）。
 #   * 不含任何脚本、远程 jq 文件、鉴权类改写
 #
 # 前置条件：配置 → MITM → 打开「HTTPS 解密」；B 站与公众号规则需要解密，CA 须为系统信任。
@@ -51,7 +59,7 @@ HEADER = """#!name=FlClash MITM 广告拦截 · 哔哩哔哩 + 微信
 # ---------------------------------------------------------------------------
 
 [MITM]
-hostname = %APPEND% app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, mp.weixin.qq.com
+hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, mp.weixin.qq.com
 
 [URL Rewrite]
 {url_rewrite}
