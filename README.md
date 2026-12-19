@@ -8,11 +8,25 @@
 - **应用内广告** `modules/apps/*.sgmodule`：40 个 App（B 站、微博、小红书、知乎、优酷、爱奇艺、淘宝、京东、美团…），
   通过 MITM 解密 + 响应体改写（jq）去掉信息流、开屏、频道横幅等广告。**需要安装并信任 FlClash 的 CA 证书。**
 
-## B 站 Android
+## B 站 Android：快速导入
 
-1. 启用 [B 站基础模块](modules/apps/FlClash-MITM-AppAds-bilibili.sgmodule) 或 [B 站＋微信](modules/FlClash-MITM-BiliWeChat.sgmodule)，二选一。两者都处理开屏、首页信息流和暂停广告接口 `PlayPause`。确认应用访问控制允许 B 站流量经过 FlClash，打开 HTTPS 解密和 HTTP/2。
-2. 如需处理播放器与「简介 / 评论」之间的横幅，再导入 [视频页补充模块](modules/FlClash-Bili-VideoAds.stoverride)。它内置一段脚本，仅处理 `AIRelateAsync`，不下载其他脚本，也不发起网络请求。请先核对脚本内容，再在 FlClash 中授权。单独更新基础模块不会启用脚本。
-3. 重新打开视频，分别检查播放和手动暂停时的横幅、相关推荐。出现异常可单独关闭补充模块。排查结束后关闭「请求 → 抓包」，避免持续记录流量。详见[适用范围和实测结果](docs/app_modules.md#5-验证)。
+| 模块 | 作用 | FlClash 导入地址 |
+| --- | --- | --- |
+| [B 站基础版](modules/apps/FlClash-MITM-AppAds-bilibili.sgmodule) | 开屏、首页信息流、暂停广告接口 `PlayPause` | [Raw 链接][bili-raw] |
+| [B 站＋微信](modules/FlClash-MITM-BiliWeChat.sgmodule) | B 站基础过滤，加上微信广告域名和公众号规则 | [Raw 链接][bili-wechat-raw] |
+| [B 站视频页补充模块](modules/FlClash-Bili-VideoAds.stoverride) | 过滤播放器与「简介 / 评论」之间的横幅，保留相关推荐 | [Raw 链接][bili-video-raw] |
+
+1. 基础版和合并版二选一。复制上表的 Raw 链接到 FlClash 的「从 URL 导入」。确认 B 站未被应用访问控制排除，并在 MITM 中打开 HTTPS 解密和 HTTP/2。
+2. 如需过滤视频页横幅，再导入补充模块。它内置脚本，仅处理 `AIRelateAsync`，不下载其他脚本，也不发起网络请求。核对内容后在 FlClash 中授权。
+3. 重新打开视频，检查播放、手动暂停和相关推荐。如果脚本详情提示「无效」，见[预览问题与本地附件安装](docs/app_modules.md#视频页补充模块提示脚本无效时)。
+
+**实测：** Android 17、B 站 9.24.0，播放、暂停和恢复播放正常，测试样本的目标广告未出现。基础版移除 8 条无关全局规则，解密主机由 6 个减至 5 个。补充模块不处理视频内嵌广告、评论区或推荐列表中的商品卡。详见[适用范围和验证](docs/app_modules.md#4-覆盖范围与已知做不到的部分)。
+
+已从 URL 导入的模块可在详情页更新。若原链接包含提交哈希（例如 `5171afb…`），它固定在旧版本；请改用上表的 `main` 分支链接，避免同时启用两份。
+
+[bili-raw]: https://raw.githubusercontent.com/PhonetoFR/flclash-mitm-adblock/main/modules/apps/FlClash-MITM-AppAds-bilibili.sgmodule
+[bili-wechat-raw]: https://raw.githubusercontent.com/PhonetoFR/flclash-mitm-adblock/main/modules/FlClash-MITM-BiliWeChat.sgmodule
+[bili-video-raw]: https://raw.githubusercontent.com/PhonetoFR/flclash-mitm-adblock/main/modules/FlClash-Bili-VideoAds.stoverride
 
 ## 导入
 
@@ -55,4 +69,4 @@ python tools/functional_test_jq.py         # jq 响应体改写与本地映射
 
 ## 许可
 
-GPL-3.0（见 `LICENSE`），来源与归属见 `NOTICE.md` 与 `sources/SOURCES.md`。
+项目以 [GPL-3.0](LICENSE) 开源。第三方来源与各自的许可见 [NOTICE.md](NOTICE.md) 和[资源清单](sources/SOURCES.md)。

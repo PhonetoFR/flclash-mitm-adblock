@@ -26,5 +26,6 @@
 | Belcheck-QX-AdBlock 文档 | https://github.com/belcheckyoung/Belcheck-QX-AdBlock/blob/main/Docs/WeChatAdClean.md | 2026-12-19 | Markdown | 活跃 | 佐证「朋友圈/视频号广告未覆盖 MMTLS 内部数据」 |
 | k6nfmm7dbr-commits/wechat-lite | https://github.com/k6nfmm7dbr-commits/wechat-lite | 2026-12-19 | Surge/Loon/Egern 模块 | 活跃 | 佐证腾讯广告联盟素材域名拦截的做法与副作用 |
 | V2EX 讨论帖 | https://v2ex.com/t/1195944 | 2026-12-19 | 网页 | 社区讨论 | 佐证 MITM 耗电、微信青少年模式等实际体验 |
+| Sparkle | [固定版本的 `viewunite/v1/view.proto`](https://github.com/kokoryh/Sparkle/blob/a3106ee4dafc5bd1e82747b9b847d815e4969e14/proto/bilibili/app/viewunite/v1/view.proto) | 2026-12-19 | Protobuf | 社区协议定义 | 视频页补充模块的字段参考，未引入上游脚本 |
 
 本地副本：`sources/community/`（本次下载的原始插件文件）。
