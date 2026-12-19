@@ -16,8 +16,7 @@
 | 跳过（计数见报告） | `[Script]` 远程脚本、远程 jq 文件、gRPC 正文改写、参数占位符、命名策略、无法解析的行 |
 | 主机名 | 以上游 `[MitM]` 为准；本模块用不到的声明主机名会被剔除并在注释里列出，减少解密范围 |
 
-**脚本一律不引入**：FlClash 会对声明脚本的模块弹同意窗，且远程脚本来源不可控，所以全部跳过；
-凡是靠脚本才能完成的效果（例如 B 站 gRPC/protobuf 响应）本模块都不包含。
+**40 个应用模块均不引入上游脚本**。B 站另有独立的 `modules/FlClash-Bili-VideoAds.stoverride`，内置一段本地脚本，需单独导入并授权。
 
 **鉴权类改写一律剔除**：上游 B 站插件里有一条把 `myinfo` 的会员状态改成「已开通」的 jq 规则，
 属于绕过应用鉴权，已在转换阶段过滤（`skip:privilege-spoof`），并对全部生成模块做过关键词复扫。
@@ -29,7 +28,7 @@
 | `FlClash-MITM-AppAds-AutoNavi.sgmodule` | 高德地图 | 3 | 4 | 0 | 0 | 14 |
 | `FlClash-MITM-AppAds-BaiduMaps.sgmodule` | 百度地图 | 6 | 6 | 0 | 0 | 4 |
 | `FlClash-MITM-AppAds-BaiduTieba.sgmodule` | 百度贴吧 | 0 | 0 | 0 | 0 | 1 |
-| `FlClash-MITM-AppAds-bilibili.sgmodule` | 哔哩哔哩 | 6 | 2 | 7 | 4 | 8 |
+| `FlClash-MITM-AppAds-bilibili.sgmodule` | 哔哩哔哩 | 5 | 2 | 4 | 4 | 0 |
 | `FlClash-MITM-AppAds-ByteDance.sgmodule` | 字节跳动 | 6 | 7 | 0 | 0 | 20 |
 | `FlClash-MITM-AppAds-Ctrip.sgmodule` | 携程 | 3 | 4 | 0 | 0 | 0 |
 | `FlClash-MITM-AppAds-Damai.sgmodule` | 大麦 | 2 | 2 | 0 | 0 | 0 |
@@ -93,12 +92,13 @@ root 环境下 FlClash 会通过 Magisk / KernelSU / APatch 模块「FlClash MIT
 ## 4. 覆盖范围与已知做不到的部分
 
 - **B 站信息流广告**：已转换 `app.bilibili.com/x/v2/feed/index` 与 `/feed/index/story` 的 jq 规则（剔除带 `ad_info`、
-  `banner_item`、广告 `card_goto` 的卡片）。**如果 App 仍在用这两个 HTTP 接口**就有效；
-  新版 App 的首页推荐走 gRPC（`Popular/Index`），广告嵌在 protobuf 响应里，**内核不改写 gRPC 正文，去不掉**。
+  `banner_item`、广告 `card_goto` 的卡片）。这两条规则仅覆盖相应 JSON 接口。
+- **B 站基础模块**不再改写 HTTPDNS、tracker、番剧付费入口或装扮，也不再拒绝公共 DNS、备用 API 或全局端口。已去掉无规则引用的 `www.bilibili.com`。
 - **B 站 gRPC 纯广告接口**（暂停广告 `viewunite.v1.View/PlayPause`、播放结束页 `ViewEndPage`、详情页推广位 `view.v1.View/TFInfo`）：
   已用 **Map Local 返回空 gRPC 帧 + `grpc-status:0`** 处理（`tools/functional_test_grpc.py` 实测：内核可以对 gRPC 请求做本地映射）。
   **前提是 配置 → MITM → 选项 → 打开「HTTP/2」**；h2 关闭时内核不向客户端提供 HTTP/2，gRPC 不会被解密，规则不生效。
-  视频详情页、评论区等需要改写 protobuf 响应的广告仍然去不掉。
+- **B 站视频页横幅**：实机抓到 `PlayPause` 返回 5 字节空帧时，播放器下方仍能显示来自 `AIRelateAsync` 的广告。可选补充模块用二进制响应脚本处理这个单独的接口，跳过顶层字段 `1`（`cm`），保留字段 `2`（相关推荐）及未知字段。字段定义参见 [Sparkle 的 viewunite 协议说明](https://github.com/kokoryh/Sparkle/blob/a3106ee4dafc5bd1e82747b9b847d815e4969e14/proto/bilibili/app/viewunite/v1/view.proto)。
+  脚本保留上游压缩协商，用内核自带的 `ungzip` 读取 gzip 帧，修改后返回未压缩的单帧。遇到多帧、未知压缩、截断、超限或缺少推荐字段时原样放行。它不处理评论区、推荐列表中的商品卡或视频内嵌广告。
 - **微信朋友圈广告**：**MITM 做不到**。朋友圈广告数据走微信自研 MMTLS 通道，代理层读不到；
   多个维护源一致确认。唯一可用的代理层手段是 `FlClash-WeChat-AdHosts.sgmodule`（拦素材与上报域名，
   广告位可能留白），或使用微信「青少年模式」。
@@ -113,4 +113,15 @@ root 环境下 FlClash 会通过 Magisk / KernelSU / APatch 模块「FlClash MIT
   `reports/modules_core_check.json`：主模块与微信域名模块同样 0 问题。
 - `tools/functional_test_jq.py` → `reports/functional_test_jq.json`：本地 HTTPS 服务器 + 内核 MITM 实测：
   B 站那条 jq 规则把响应里的广告条目**成功剔除**；Map Local **返回伪造空响应**；未匹配 URL **原样放行**。
-- **未验证**：真机 App 实际效果（无 Android 设备、无 App 流量）；规则随 App 版本可能失效。
+- `node tools/test_bili_video.js`：直接执行补充模块内的脚本，检查 URL 范围、普通和 gzip 帧、未知字段保留、异常消息放行。
+- Android 17、B 站 9.24.0：两份原始 `AIRelateAsync` 样本中的横幅文案均位于字段 `1`，过滤后其余字段逐字节一致。启用精简版基础模块和补充模块后，另测四个视频，播放和手动暂停均未显示目标横幅。其中一个从相关推荐进入，暂停超过两分钟后能继续播放。抓包期间抽查的一次推荐响应只剩字段 `2` 和 `3`，两次 `PlayPause` 均返回 5 字节。广告投放有随机性，结果仅代表本次样本。
+
+### 视频页补充模块提示脚本无效时
+
+FlClash 0.9.6 的模块预览可能提示 `script-path "<哈希>.js": no such file or directory`。该版本预览时会查找磁盘文件，实际应用配置时可以直接加载内置脚本。打开视频后，可在 HTTP 抓包中检查 `AIRelateAsync` 是否标记为「脚本」。核对后关闭抓包。
+
+也可以使用本地附件，方便在详情页检查脚本状态：
+
+1. 在仓库根目录执行 `node tools/test_bili_video.js --export-local`。测试通过后会导出 `Bili-Video-local.stoverride` 和 `Bili-Video.js`，不会覆盖已有文件。
+2. 关闭单文件版补充模块，保留基础模块。从文件导入 `Bili-Video-local.stoverride`，打开模块详情 → 添加本地文件 → 选择同次导出的 `Bili-Video.js`，核对后启用。
+3. 两种形式只启用一种。更新本地附件版时需同时更新这两个文件。

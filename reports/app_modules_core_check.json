@@ -52,11 +52,11 @@
     "asksConsent": false,
     "declaredScripts": 0,
     "resources": 0,
-    "rules": 8,
+    "rules": 0,
     "views": {
-      "body-rewrite": 9,
+      "body-rewrite": 4,
       "hostname": 1,
-      "map-local": 3,
+      "map-local": 4,
       "url-rewrite": 2
     },
     "issues": {},

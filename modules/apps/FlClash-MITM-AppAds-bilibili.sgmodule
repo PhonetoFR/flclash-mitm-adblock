@@ -18,17 +18,14 @@
 # ---------------------------------------------------------------------------
 
 [MITM]
-hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com
+hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com
 
 [URL Rewrite]
 ^https://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\? reject-dict
 ^https://line3-h5-mobile-api\.biligame\.com/game/live/large_card_material\? reject-dict
 
 [Body Rewrite]
-http-response-jq ^http://[^?]+/resolve\?host=(ap[ip]\.bilibili\.com|grpc\.biliapi\.net|api\.live\.bilibili\.com) '.dns[]? |= (.ips = [] | .ttl = 86400)'
-http-response-jq ^https://api\.bilibili\.com/pgc/view/v2/app/season\? 'del(.data.payment)'
 http-response-jq ^https://api\.bilibili\.com/pgc/page/channel\? '.data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
-http-response-jq ^https://app\.bilibili\.com/x/resource/show/skin\? 'del(.data.common_equip)'
 http-response-jq ^https://app\.bilibili\.com/x/v2/splash/(show|event/list2)\? '.data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)'
 http-response-jq ^https://app\.bilibili\.com/x/v2/feed/index\? 'if .data.items then .data.items |= map(select((.banner_item == null) and (.ad_info == null) and (.card_goto == "av") and (.card_type | IN("small_cover_v2", "large_cover_single_v9", "large_cover_v1")))) end'
 http-response-jq ^https://app\.bilibili\.com/x/v2/feed/index/story\? 'if .data.items then .data.items |= map(select((.ad_info == null) and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) end'
@@ -39,14 +36,4 @@ http-response-jq ^https://app\.bilibili\.com/x/v2/feed/index/story\? 'if .data.i
 ^https://api\.bilibili\.com/pgc/activity/deliver/material/receive\? data-type=json data="{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}" status-code=200
 ^https://(grpc\.biliapi\.net|app\.bilibili\.com)(:\d+)?/bilibili\.app\.(view\.v1\.View/TFInfo|viewunite\.v1\.View/(PlayPause|ViewEndPage))$ data-type=base64 data="AAAAAAA=" status-code=200 header="Content-Type:application/grpc|grpc-status:0"
 
-[Rule]
-DOMAIN,dns.google,REJECT
-DOMAIN,api.biliapi.com,REJECT
-DOMAIN,app.biliapi.com,REJECT
-DOMAIN,api.biliapi.net,REJECT
-DOMAIN,app.biliapi.net,REJECT
-DEST-PORT,4480,REJECT-NO-DROP
-DEST-PORT,4483,REJECT-NO-DROP
-DEST-PORT,9102,REJECT-NO-DROP
-
-# 备注：以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：grpc.biliapi.net, www.bilibili.com
+# 备注：已剔除上游声明但本模块无对应规则的主机名（缩小解密范围）：www.bilibili.com

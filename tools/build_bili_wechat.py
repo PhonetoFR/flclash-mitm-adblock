@@ -5,7 +5,7 @@
 
 从已生成的三个模块里按「广告相关」挑出规则，剔除与广告无关、可能误伤的上游规则：
   * 剔除：dns.google、api/app.biliapi.* 域名拒绝、直播 P2P 端口与 tracker、装扮、付费入口、resolve 改写
-  * 主机名收窄为规则实际用到的主机（不再解密 grpc.biliapi.net / www.bilibili.com）
+  * 只声明实际用到的主机，保留 gRPC 本地映射，排除 www.bilibili.com
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ HEADER = """#!name=FlClash MITM 广告拦截 · 哔哩哔哩 + 微信
 #     api.live.bilibili.com / line3-h5-mobile-api.biligame.com / mp.weixin.qq.com
 #
 # gRPC 相关（暂停广告、播放结束页广告、详情页推广位）：
-#   内核不改写 gRPC 正文，但实测可以对 gRPC 请求做本地映射（Map Local 返回空 gRPC 帧 + grpc-status:0）。
+#   本模块对三个独立接口做本地映射（Map Local 返回空 gRPC 帧 + grpc-status:0）。
 #   前提：配置 → MITM → 选项 → 打开「HTTP/2」。h2 关闭时内核不向客户端提供 HTTP/2，gRPC 不会被解密，
 #   这些规则不会生效（本仓库 tools/functional_test_grpc.py 有实测记录）。
 #   解密 grpc.biliapi.net 会让 B 站全部 gRPC 流量被解密（耗电、证书固定风险）；若 B 站异常，
@@ -52,7 +52,7 @@ HEADER = """#!name=FlClash MITM 广告拦截 · 哔哩哔哩 + 微信
 #
 # 前置条件：配置 → MITM → 打开「HTTPS 解密」；B 站与公众号规则需要解密，CA 须为系统信任。
 # 效果边界：
-#   * B 站视频详情页、评论区等走 gRPC 的广告去不掉（内核不改写 gRPC 正文）
+#   * 播放器下方的横幅可另配 FlClash-Bili-VideoAds.stoverride；本模块不处理混合 protobuf 响应。
 #   * 微信朋友圈广告去不掉（数据走 MMTLS，代理层读不到）；域名规则只能减少素材加载，广告位可能留白
 #   * 公众号文章广告规则上游标注「可能已失效」，需实机确认
 # 维护：某条规则误伤就注释掉它；整个模块出问题就关掉开关。

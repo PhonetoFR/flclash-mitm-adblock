@@ -258,15 +258,18 @@ class Converter:
             return
         pattern = unescape_pattern(pattern)
 
-        # tracker 配置不是广告接口；替换地址会使 Android 播放器构造出非法 URI。
-        if self.app == "哔哩哔哩" and (
-            "/x/pd-proxy/tracker" in pattern or "/xlive/open-interface/v2/tracker/conf" in pattern
-        ):
-            self.stats["skip:bilibili-tracker"] += 1
-            return
+        if self.app == "哔哩哔哩":
+            # 替换 tracker 地址曾使 Android 播放器构造出非法 URI。
+            if "/x/pd-proxy/tracker" in pattern or "/xlive/open-interface/v2/tracker/conf" in pattern:
+                self.stats["skip:bilibili-tracker"] += 1
+                return
+            # 不清空 HTTPDNS 结果，也不触碰装扮和番剧付费入口。
+            if any(part in pattern for part in ("/resolve", "/x/resource/show/skin", "/pgc/view/v2/app/season")):
+                self.stats["skip:bilibili-non-ad"] += 1
+                return
 
         # 上游对「纯广告 gRPC 接口」用空 gRPC 帧 + grpc-status:0 应答。
-        # 内核不改写 gRPC 正文，但实测可以对 gRPC 请求做本地映射（Map Local），前提是 MITM 打开 h2。
+        # 静态模块使用本地映射（Map Local），前提是 MITM 打开 h2。
         # 只转换「空帧」这种无副作用的应答；非空帧会改变 App 状态（如青少年模式、默认搜索词），跳过。
         gm = re.match(
             r'^response\.body\.mock\("text",\s*(`|")([^`"]+)\1,\s*(\d+),\s*true\)\s*\|\s*'
@@ -422,6 +425,14 @@ class Converter:
     def rule_line(self, line: str) -> None:
         parts = [p.strip() for p in line.split(",")]
         kind = parts[0].upper()
+        if self.app == "哔哩哔哩" and len(parts) >= 2:
+            # 仅剔除已知的 DNS、备用 API 和全局端口规则，保留后续新增的广告域名。
+            target = parts[1].lower()
+            if (kind == "DOMAIN" and target in {
+                "dns.google", "api.biliapi.com", "app.biliapi.com", "api.biliapi.net", "app.biliapi.net",
+            }) or (kind in {"DEST-PORT", "DST-PORT"} and target in {"4480", "4483", "9102"}):
+                self.stats["skip:bilibili-network"] += 1
+                return
         if kind not in RULE_TYPES and kind not in ("AND", "OR", "NOT"):
             self.stats["skip:rule-type"] += 1
             return
@@ -442,6 +453,14 @@ class Converter:
         for line in lines:
             pattern = line.split()[1] if line.startswith("http-") else line.split()[0]
             pattern = pattern.strip('"')
+            if self.app == "哔哩哔哩":
+                # 仅为这两个已知的组合正则展开主机，避免回退到全部声明（包括 www）。
+                if pattern.startswith(r"^https://(grpc\.biliapi\.net|app\.bilibili\.com)"):
+                    needed.extend(["grpc.biliapi.net", "app.bilibili.com"])
+                    continue
+                if pattern.startswith(r"^https://ap[ip]\.bilibili\.com/"):
+                    needed.extend(["api.bilibili.com", "app.bilibili.com"])
+                    continue
             host = host_of(pattern)
             if host is None:
                 underived += 1
