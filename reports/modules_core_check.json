@@ -19,23 +19,16 @@
     "off": null,
     "asksConsent": false,
     "declaredScripts": 1,
-    "resources": 0,
+    "resources": 1,
     "rules": 0,
     "views": {
       "body-rewrite": 4,
       "hostname": 5,
       "map-local": 4,
+      "script": 1,
       "url-rewrite": 2
     },
-    "issues": {
-      "script": [
-        {
-          "index": 46,
-          "kind": "resource",
-          "message": "script-path \"ea36933c22d3546b21b2512fab68ac79860703b2dcee0161194be40b4577709e.js\": no such file or directory"
-        }
-      ]
-    },
+    "issues": {},
     "ignored": []
   }
 ]

@@ -8,11 +8,11 @@
 https://raw.githubusercontent.com/PhonetoFR/flclash-mitm-adblock/main/modules/FlClash-Bili-AdBlock.stoverride
 ```
 
-上面的单文件覆盖 B 站开屏、首页信息流、暂停广告和播放器与「简介 / 评论」之间的横幅，保留相关推荐。视频页脚本已内置，无需导入第二个模块或添加附件。
+上面的模块覆盖 B 站开屏、首页信息流、暂停广告和播放器与「简介 / 评论」之间的横幅，保留相关推荐。FlClash 会自动下载本仓库的固定版本脚本，无需第二个导入链接或手动添加附件。
 
 1. FlClash → 工具 → 进阶配置 → MITM → 模块 →「+」→「从 URL 导入」，粘贴上面的地址。
 2. 确认应用访问控制允许 B 站流量经过 FlClash，并开启 HTTPS 解密和 HTTP/2。需要信任 FlClash 的 CA；在脚本授权提示中核对内容后启用。
-3. 以后长按模块点「更新」，沿用同一个 `main` 链接。若详情页显示脚本“无效”，见[预览说明](docs/app_modules.md#模块预览提示脚本无效时)。
+3. 以后长按模块点「更新」，沿用同一个 `main` 链接。初次下载脚本后可重新打开模块详情，在「远程文件」确认状态为「已下载」。
 
 模块不处理视频内嵌广告、评论区或推荐列表中的商品卡。详见[适用范围和验证](docs/app_modules.md#4-覆盖范围与已知做不到的部分)。
 
@@ -39,6 +39,7 @@ modules/                 交付的模块文件
   FlClash-Bili-AdBlock.stoverride
   apps/                  38 个静态应用内广告模块
 tools/                   构建、静态检查、内核验证、功能测试脚本
+scripts/                 由 B 站模块按固定提交引用的过滤脚本
 docs/                    调研报告、验证报告、应用模块说明
 reports/                 构建/检查/验证的原始结果
 sources/                 来源清单（SOURCES.md）与社区插件原文

@@ -1,14 +1,13 @@
-// Offline tests of the actual bundled FlClash script. No accounts or network.
+// Offline tests of the video filter and its FlClash rule. No accounts or network.
 const fs = require('node:fs');
 const zlib = require('node:zlib');
-const file = `${__dirname}/../modules/FlClash-Bili-AdBlock.stoverride`;
-const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-const [config, block] = source.split('    payload: |\n');
-if (!block || config.includes('url:') || !config.includes('max-size: 1048576')) {
-  throw Error('expected a size-limited, inline script');
+const root = `${__dirname}/..`;
+const config = fs.readFileSync(`${root}/modules/FlClash-Bili-AdBlock.stoverride`, 'utf8').replace(/\r\n/g, '\n');
+const provider = /^    url: https:\/\/raw\.githubusercontent\.com\/PhonetoFR\/flclash-mitm-adblock\/[a-f0-9]{40}\/scripts\/bili-video-ads\.js$/m;
+if (!provider.test(config) || !config.includes('max-size: 1048576')) {
+  throw Error('expected a size-limited script pinned to this repository');
 }
-// Remove the YAML indentation and keep the single trailing newline of `|`.
-const script = block.replace(/^ {6}/gm, '').trimEnd() + '\n';
+const script = fs.readFileSync(`${root}/scripts/bili-video-ads.js`, 'utf8');
 const invoke = new Function('$response', '$utils', '$done', script);
 const pattern = new RegExp(config.match(/^ {6}match: '([^']+)'$/m)[1]);
 const endpoint = '/bilibili.app.viewunite.v1.View/AIRelateAsync';
