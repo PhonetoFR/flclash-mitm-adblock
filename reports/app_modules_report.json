@@ -82,7 +82,7 @@
         "line3-h5-mobile-api.biligame.com"
       ],
       "url_rewrite": 2,
-      "body_rewrite": 9,
+      "body_rewrite": 7,
       "map_local": 4,
       "rules": 8,
       "stats": {
@@ -93,7 +93,8 @@
         "map-local": 3,
         "skip:grpc-mock-non-empty": 2,
         "map-local-grpc": 1,
-        "body-rewrite-jq": 9,
+        "body-rewrite-jq": 7,
+        "skip:bilibili-tracker": 2,
         "skip:script-or-jq-file": 2,
         "skip:privilege-spoof": 1,
         "skip:unsupported-action": 1,

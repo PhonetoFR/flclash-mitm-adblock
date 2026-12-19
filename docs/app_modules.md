@@ -29,7 +29,7 @@
 | `FlClash-MITM-AppAds-AutoNavi.sgmodule` | 高德地图 | 3 | 4 | 0 | 0 | 14 |
 | `FlClash-MITM-AppAds-BaiduMaps.sgmodule` | 百度地图 | 6 | 6 | 0 | 0 | 4 |
 | `FlClash-MITM-AppAds-BaiduTieba.sgmodule` | 百度贴吧 | 0 | 0 | 0 | 0 | 1 |
-| `FlClash-MITM-AppAds-bilibili.sgmodule` | 哔哩哔哩 | 6 | 2 | 9 | 3 | 8 |
+| `FlClash-MITM-AppAds-bilibili.sgmodule` | 哔哩哔哩 | 6 | 2 | 7 | 4 | 8 |
 | `FlClash-MITM-AppAds-ByteDance.sgmodule` | 字节跳动 | 6 | 7 | 0 | 0 | 20 |
 | `FlClash-MITM-AppAds-Ctrip.sgmodule` | 携程 | 3 | 4 | 0 | 0 | 0 |
 | `FlClash-MITM-AppAds-Damai.sgmodule` | 大麦 | 2 | 2 | 0 | 0 | 0 |

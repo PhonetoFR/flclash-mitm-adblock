@@ -26,8 +26,6 @@ hostname = %APPEND% grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.li
 
 [Body Rewrite]
 http-response-jq ^http://[^?]+/resolve\?host=(ap[ip]\.bilibili\.com|grpc\.biliapi\.net|api\.live\.bilibili\.com) '.dns[]? |= (.ips = [] | .ttl = 86400)'
-http-response-jq ^https://api\.live\.bilibili\.com/xlive/open-interface/v2/tracker/conf\? '.data.domains = ["wss://tracker.chat.bilibili.com"]'
-http-response-jq ^https://api\.bilibili\.com/x/pd-proxy/tracker\? '.data[][]? = "stun.chat.bilibili.com:3478"'
 http-response-jq ^https://api\.bilibili\.com/pgc/view/v2/app/season\? 'del(.data.payment)'
 http-response-jq ^https://api\.bilibili\.com/pgc/page/channel\? '.data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
 http-response-jq ^https://app\.bilibili\.com/x/resource/show/skin\? 'del(.data.common_equip)'

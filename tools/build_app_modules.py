@@ -258,6 +258,13 @@ class Converter:
             return
         pattern = unescape_pattern(pattern)
 
+        # tracker 配置不是广告接口；替换地址会使 Android 播放器构造出非法 URI。
+        if self.app == "哔哩哔哩" and (
+            "/x/pd-proxy/tracker" in pattern or "/xlive/open-interface/v2/tracker/conf" in pattern
+        ):
+            self.stats["skip:bilibili-tracker"] += 1
+            return
+
         # 上游对「纯广告 gRPC 接口」用空 gRPC 帧 + grpc-status:0 应答。
         # 内核不改写 gRPC 正文，但实测可以对 gRPC 请求做本地映射（Map Local），前提是 MITM 打开 h2。
         # 只转换「空帧」这种无副作用的应答；非空帧会改变 App 状态（如青少年模式、默认搜索词），跳过。
