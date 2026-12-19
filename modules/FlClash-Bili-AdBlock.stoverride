@@ -1,9 +1,47 @@
-name: B站视频页广告过滤
-desc: 补充 B 站模块；仅从 AIRelateAsync 的推荐响应中移除商业卡片字段，保留相关推荐。脚本随模块内置。
+# 静态规则来自 fmz200/wool_scripts 的 bilibili.lpx（GPL-3.0），完整归属见 NOTICE.md。
+name: FlClash 广告拦截 · 哔哩哔哩
+desc: 过滤 B 站开屏、首页信息流、暂停广告和播放器横幅，保留相关推荐。视频页脚本已内置。
 http:
   mitm:
     - grpc.biliapi.net
     - app.bilibili.com
+    - api.bilibili.com
+    - api.live.bilibili.com
+    - line3-h5-mobile-api.biligame.com
+  url-rewrite:
+    - '^https://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\? reject-dict'
+    - '^https://line3-h5-mobile-api\.biligame\.com/game/live/large_card_material\? reject-dict'
+  body-rewrite:
+    - >-
+      ^https://api\.bilibili\.com/pgc/page/channel\? response-jq
+      .data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)
+    - >-
+      ^https://app\.bilibili\.com/x/v2/splash/(show|event/list2)\? response-jq
+      .data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)
+    - >-
+      ^https://app\.bilibili\.com/x/v2/feed/index\? response-jq
+      if .data.items then .data.items |= map(select((.banner_item == null) and (.ad_info == null) and (.card_goto == "av") and (.card_type | IN("small_cover_v2", "large_cover_single_v9", "large_cover_v1")))) end
+    - >-
+      ^https://app\.bilibili\.com/x/v2/feed/index/story\? response-jq
+      if .data.items then .data.items |= map(select((.ad_info == null) and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) end
+  mock:
+    - match: '^https://app\.bilibili\.com/x/v2/splash/list\?'
+      text: '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}'
+      headers:
+        Content-Type: application/json
+    - match: '^https://ap[ip]\.bilibili\.com/x/(resource/(top/activity|patch/tab(/v2)?)|v2/search/square|vip/ads/materials)\?'
+      text: '{"code":-404,"message":"-404","ttl":1,"data":null}'
+      headers:
+        Content-Type: application/json
+    - match: '^https://api\.bilibili\.com/pgc/activity/deliver/material/receive\?'
+      text: '{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}'
+      headers:
+        Content-Type: application/json
+    - match: '^https://(grpc\.biliapi\.net|app\.bilibili\.com)(:\d+)?/bilibili\.app\.(view\.v1\.View/TFInfo|viewunite\.v1\.View/(PlayPause|ViewEndPage))$'
+      base64: 'AAAAAAA='
+      headers:
+        Content-Type: application/grpc
+        grpc-status: '0'
   script:
     - name: remove-related-ad
       match: '^https://(grpc\.biliapi\.net|app\.bilibili\.com)(:443)?/bilibili\.app\.viewunite\.v1\.View/AIRelateAsync$'

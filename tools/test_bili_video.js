@@ -1,7 +1,7 @@
 // Offline tests of the actual bundled FlClash script. No accounts or network.
 const fs = require('node:fs');
 const zlib = require('node:zlib');
-const file = `${__dirname}/../modules/FlClash-Bili-VideoAds.stoverride`;
+const file = `${__dirname}/../modules/FlClash-Bili-AdBlock.stoverride`;
 const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const [config, block] = source.split('    payload: |\n');
 if (!block || config.includes('url:') || !config.includes('max-size: 1048576')) {
@@ -10,7 +10,7 @@ if (!block || config.includes('url:') || !config.includes('max-size: 1048576')) 
 // Remove the YAML indentation and keep the single trailing newline of `|`.
 const script = block.replace(/^ {6}/gm, '').trimEnd() + '\n';
 const invoke = new Function('$response', '$utils', '$done', script);
-const pattern = new RegExp(config.match(/match: '([^']+)'/)[1]);
+const pattern = new RegExp(config.match(/^ {6}match: '([^']+)'$/m)[1]);
 const endpoint = '/bilibili.app.viewunite.v1.View/AIRelateAsync';
 for (const host of ['grpc.biliapi.net', 'app.bilibili.com:443']) {
   const url = `https://${host}${endpoint}`;
@@ -70,11 +70,3 @@ check('unterminated varint', frame(join(ad, rec, Buffer.from([24, 255]))));
 check('uint64 overflow', frame(join(ad, rec, Buffer.from([24, ...Array(9).fill(255), 2]))));
 check('uint32 overflow', frame(join(ad, rec, Buffer.from([255, 255, 255, 255, 31]))));
 console.log(`URL scope and ${count} gRPC/Protobuf cases passed`);
-
-// Local install for versions that only look for a file when previewing scripts.
-if (process.argv[2] === '--export-local') {
-  const local = config.replace('脚本随模块内置。', '脚本为本地附件 Bili-Video.js。')
-    + '    path: Bili-Video.js\n';
-  fs.writeFileSync('Bili-Video.js', script, {flag: 'wx'});
-  fs.writeFileSync('Bili-Video-local.stoverride', local, {flag: 'wx'});
-}

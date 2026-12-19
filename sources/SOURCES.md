@@ -21,11 +21,9 @@
 
 | 资源 | URL | 获取日期 | 原始格式 | 维护状态 | 用途 |
 | --- | --- | --- | --- | --- | --- |
-| fmz200/wool_scripts（B 站、微博、小红书、知乎、网易云、QQ音乐、淘宝、京东、快手、喜马拉雅、字节、美团、贴吧、微信公众号等 Loon 插件） | https://github.com/fmz200/wool_scripts | 2026-12-19 | Loon 插件 `.lpx` | 活跃（仓库 2026-12-18 仍有推送，GPL-3.0） | 应用内广告模块的唯一规则来源 |
-| ddgksf2013/Rewrite | https://github.com/ddgksf2013/Rewrite | 2026-12-19 | Quantumult X 片段 | 活跃但未声明许可证 | 仅用于交叉印证（其微信规则自标「已失效」「不含朋友圈 AD」），**未采用其规则** |
-| Belcheck-QX-AdBlock 文档 | https://github.com/belcheckyoung/Belcheck-QX-AdBlock/blob/main/Docs/WeChatAdClean.md | 2026-12-19 | Markdown | 活跃 | 佐证「朋友圈/视频号广告未覆盖 MMTLS 内部数据」 |
-| k6nfmm7dbr-commits/wechat-lite | https://github.com/k6nfmm7dbr-commits/wechat-lite | 2026-12-19 | Surge/Loon/Egern 模块 | 活跃 | 佐证腾讯广告联盟素材域名拦截的做法与副作用 |
-| V2EX 讨论帖 | https://v2ex.com/t/1195944 | 2026-12-19 | 网页 | 社区讨论 | 佐证 MITM 耗电、微信青少年模式等实际体验 |
-| Sparkle | [固定版本的 `viewunite/v1/view.proto`](https://github.com/kokoryh/Sparkle/blob/a3106ee4dafc5bd1e82747b9b847d815e4969e14/proto/bilibili/app/viewunite/v1/view.proto) | 2026-12-19 | Protobuf | 社区协议定义 | 视频页补充模块的字段参考，未引入上游脚本 |
+| fmz200/wool_scripts（B 站、微博、小红书、知乎、网易云、QQ音乐、淘宝、京东、快手、喜马拉雅、字节、美团、贴吧等 Loon 插件） | https://github.com/fmz200/wool_scripts | 2026-12-19 | Loon 插件 `.lpx` | 活跃（仓库 2026-12-18 仍有推送，GPL-3.0） | 应用内广告模块的静态规则来源 |
+| ddgksf2013/Rewrite | https://github.com/ddgksf2013/Rewrite | 2026-12-19 | Quantumult X 片段 | 活跃但未声明许可证 | 仅用于交叉印证，**未采用其规则** |
+| V2EX 讨论帖 | https://v2ex.com/t/1195944 | 2026-12-19 | 网页 | 社区讨论 | 佐证 MITM 耗电等实际体验 |
+| Sparkle | [固定版本的 `viewunite/v1/view.proto`](https://github.com/kokoryh/Sparkle/blob/a3106ee4dafc5bd1e82747b9b847d815e4969e14/proto/bilibili/app/viewunite/v1/view.proto) | 2026-12-19 | Protobuf | 社区协议定义 | B 站视频页脚本的字段参考，未引入上游脚本 |
 
 本地副本：`sources/community/`（本次下载的原始插件文件）。

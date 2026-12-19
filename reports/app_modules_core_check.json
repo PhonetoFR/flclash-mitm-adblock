@@ -45,24 +45,6 @@
     "ignored": []
   },
   {
-    "module": "modules\\apps\\FlClash-MITM-AppAds-bilibili.sgmodule",
-    "name": "FlClash MITM 应用内广告 · 哔哩哔哩",
-    "format": "surge",
-    "off": null,
-    "asksConsent": false,
-    "declaredScripts": 0,
-    "resources": 0,
-    "rules": 0,
-    "views": {
-      "body-rewrite": 4,
-      "hostname": 1,
-      "map-local": 4,
-      "url-rewrite": 2
-    },
-    "issues": {},
-    "ignored": []
-  },
-  {
     "module": "modules\\apps\\FlClash-MITM-AppAds-ByteDance.sgmodule",
     "name": "FlClash MITM 应用内广告 · 字节跳动",
     "format": "surge",
@@ -519,23 +501,6 @@
     "views": {
       "hostname": 1,
       "url-rewrite": 2
-    },
-    "issues": {},
-    "ignored": []
-  },
-  {
-    "module": "modules\\apps\\FlClash-MITM-AppAds-WeChatOfficialAccount.sgmodule",
-    "name": "FlClash MITM 应用内广告 · 微信公众号",
-    "format": "surge",
-    "off": null,
-    "asksConsent": false,
-    "declaredScripts": 0,
-    "resources": 0,
-    "rules": 0,
-    "views": {
-      "body-rewrite": 1,
-      "hostname": 1,
-      "url-rewrite": 1
     },
     "issues": {},
     "ignored": []

@@ -13,34 +13,29 @@
     "ignored": []
   },
   {
-    "module": "modules\\FlClash-MITM-BiliWeChat.sgmodule",
-    "name": "FlClash MITM 广告拦截 · 哔哩哔哩 + 微信",
-    "format": "surge",
+    "module": "modules\\FlClash-Bili-AdBlock.stoverride",
+    "name": "FlClash 广告拦截 · 哔哩哔哩",
+    "format": "stash",
     "off": null,
     "asksConsent": false,
-    "declaredScripts": 0,
+    "declaredScripts": 1,
     "resources": 0,
-    "rules": 12,
+    "rules": 0,
     "views": {
-      "body-rewrite": 5,
-      "hostname": 1,
+      "body-rewrite": 4,
+      "hostname": 5,
       "map-local": 4,
-      "url-rewrite": 3
+      "url-rewrite": 2
     },
-    "issues": {},
-    "ignored": []
-  },
-  {
-    "module": "modules\\FlClash-WeChat-AdHosts.sgmodule",
-    "name": "FlClash 微信与腾讯广告联盟域名拦截",
-    "format": "surge",
-    "off": null,
-    "asksConsent": false,
-    "declaredScripts": 0,
-    "resources": 0,
-    "rules": 12,
-    "views": {},
-    "issues": {},
+    "issues": {
+      "script": [
+        {
+          "index": 46,
+          "kind": "resource",
+          "message": "script-path \"ea36933c22d3546b21b2512fab68ac79860703b2dcee0161194be40b4577709e.js\": no such file or directory"
+        }
+      ]
+    },
     "ignored": []
   }
 ]

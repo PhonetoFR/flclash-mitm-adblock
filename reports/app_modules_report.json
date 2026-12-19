@@ -69,42 +69,6 @@
       ]
     },
     {
-      "app": "哔哩哔哩",
-      "module": "modules\\apps\\FlClash-MITM-AppAds-bilibili.sgmodule",
-      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partB/bilibili.lpx",
-      "source_date": "2026-11-05 21:17:23",
-      "hosts": [
-        "grpc.biliapi.net",
-        "app.bilibili.com",
-        "api.bilibili.com",
-        "api.live.bilibili.com",
-        "line3-h5-mobile-api.biligame.com"
-      ],
-      "url_rewrite": 2,
-      "body_rewrite": 4,
-      "map_local": 4,
-      "rules": 0,
-      "stats": {
-        "skip:argument-section": 5,
-        "skip:rule-named-policy": 2,
-        "skip:bilibili-network": 8,
-        "url-rewrite": 2,
-        "map-local": 3,
-        "skip:grpc-mock-non-empty": 2,
-        "map-local-grpc": 1,
-        "skip:bilibili-non-ad": 3,
-        "skip:bilibili-tracker": 2,
-        "body-rewrite-jq": 4,
-        "skip:script-or-jq-file": 2,
-        "skip:privilege-spoof": 1,
-        "skip:unsupported-action": 1,
-        "skip:script-section": 5
-      },
-      "notes": [
-        "已剔除上游声明但本模块无对应规则的主机名（缩小解密范围）：www.bilibili.com"
-      ]
-    },
-    {
       "app": "字节跳动",
       "module": "modules\\apps\\FlClash-MITM-AppAds-ByteDance.sgmodule",
       "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partZ/ByteDance.lpx",
@@ -755,26 +719,6 @@
       },
       "notes": [
         "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：r.inews.qq.com, news.ssp.qq.com"
-      ]
-    },
-    {
-      "app": "微信公众号",
-      "module": "modules\\apps\\FlClash-MITM-AppAds-WeChatOfficialAccount.sgmodule",
-      "source": "https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partW/WeChatOfficialAccount.lpx",
-      "source_date": "2026-11-11 21:17:23",
-      "hosts": [
-        "mp.weixin.qq.com"
-      ],
-      "url_rewrite": 1,
-      "body_rewrite": 1,
-      "map_local": 0,
-      "rules": 0,
-      "stats": {
-        "body-rewrite-replace": 1,
-        "url-rewrite": 1
-      },
-      "notes": [
-        "以下主机名没有被本模块任何已转换的规则引用（上游为脚本/无法推导主机名的规则准备），可按需删除以缩小解密范围：mp.weixin.qq.com"
       ]
     },
     {
